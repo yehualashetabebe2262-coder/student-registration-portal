@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Student Management Dashboard</title>
+
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <script src="javascript/dashboard.js" defer></script>
+  </head>
+
+  <body>
+    <div class="dashboard-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h2>University Portal</h2>
+
+        <nav>
+          <a href="dashboard.html" class="active">Dashboard</a>
+          <a href="index.html">Register Student</a>
+          <a href="#students">Student Records</a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="top-header">
+          <div>
+            <h1>Student Dashboard</h1>
+            <p>Welcome to the Student Management System</p>
+          </div>
+
+          <a href="index.html" class="register-btn"> + Register Student </a>
+        </header>
+        <div class="filter-container">
+          <input
+            type="text"
+            id="studentSearch"
+            placeholder="Search by student name or University ID..."
+          />
+
+          <select id="departmentFilter">
+            <option value="">All Departments</option>
+          </select>
+        </div>
+        <!-- Statistics Cards -->
+        <section class="statistics">
+          <div class="stat-card">
+            <h3>Total Students</h3>
+            <p id="totalStudents">0</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Male Students</h3>
+            <p id="maleStudents">0</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Female Students</h3>
+            <p id="femaleStudents">0</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Departments</h3>
+            <p id="totalDepartments">0</p>
+          </div>
+        </section>
+
+        <!-- Student Records -->
+        <section class="student-section" id="students">
+          <h2>Recent Student Registrations</h2>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>University ID</th>
+                  <th>Student Name</th>
+                  <th>Department</th>
+                  <th>Program</th>
+                  <th>Year</th>
+                  <th>Phone</th>
+                  <th>Email</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="dashboardStudentTable">
+                <tr>
+                  <td colspan="7">Loading student records...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

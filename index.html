@@ -2,176 +2,140 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Student Registration Portal</title>
-    <style>
-      body {
-        font-family: Arial, sans-serif;
-        margin: 40px;
-        background-color: #f4f6f9;
-      }
-      .container {
-        max-width: 600px;
-        margin: auto;
-        background: #fff;
-        padding: 30px;
-        border-radius: 8px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-      }
-      .form-group {
-        margin-bottom: 15px;
-      }
-      label {
-        display: block;
-        margin-bottom: 5px;
-        font-weight: bold;
-      }
-      input {
-        width: 100%;
-        padding: 10px;
-        box-sizing: border-box;
-        border: 1px solid #ccc;
-        border-radius: 4px;
-      }
-      button {
-        background: #28a745;
-        color: white;
-        border: none;
-        padding: 12px;
-        width: 100%;
-        cursor: pointer;
-        border-radius: 4px;
-        font-size: 16px;
-      }
-      button:hover {
-        background: #218838;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 30px;
-      }
-      th,
-      td {
-        border: 1px solid #ddd;
-        padding: 12px;
-        text-align: left;
-      }
-      th {
-        background-color: #007bff;
-        color: white;
-      }
-      #msg {
-        margin-top: 15px;
-        font-weight: bold;
-        text-align: center;
-      }
-    </style>
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/javascript/script.js" defer></script>
   </head>
+
   <body>
     <div class="container">
       <h2>Student Registration Portal</h2>
 
-      <div class="form-group">
-        <label>Student Name:</label>
-        <input type="text" id="name" placeholder="Enter name" />
-      </div>
-      <div class="form-group">
-        <label>Age:</label>
-        <input type="number" id="age" placeholder="Enter age" />
-      </div>
-      <div class="form-group">
-        <label>Phone Number:</label>
-        <input type="text" id="phone" placeholder="Enter phone" />
-      </div>
-      <button type="button" onclick="registerStudent()">
-        Register Student
-      </button>
+      <form id="studentForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" id="first_name" required />
+          </div>
+
+          <div class="form-group">
+            <label>Middle Name</label>
+            <input type="text" id="middle_name" />
+          </div>
+
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" id="last_name" required />
+          </div>
+
+          <div class="form-group">
+            <label>Gender *</label>
+            <select id="gender" required>
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Date of Birth *</label>
+            <input type="date" id="date_of_birth" required />
+          </div>
+
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="phone" required />
+          </div>
+
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" id="email" required />
+          </div>
+
+          <div class="form-group">
+            <label>Department *</label>
+            <select id="department" required>
+              <option value="">Select Department</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Information Technology">
+                Information Technology
+              </option>
+              <option value="Management">Management</option>
+              <option value="Accounting">Accounting</option>
+              <option value="Engineering">Engineering</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Program *</label>
+            <input type="text" id="program" required />
+          </div>
+
+          <div class="form-group">
+            <label>Year Level *</label>
+            <select id="year_level" required>
+              <option value="">Select Year</option>
+              <option value="1">Year 1</option>
+              <option value="2">Year 2</option>
+              <option value="3">Year 3</option>
+              <option value="4">Year 4</option>
+              <option value="5">Year 5</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Semester *</label>
+            <select id="semester" required>
+              <option value="">Select Semester</option>
+              <option value="Semester 1">Semester 1</option>
+              <option value="Semester 2">Semester 2</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Academic Year *</label>
+            <input
+              type="text"
+              id="academic_year"
+              placeholder="Example: 2026/2027"
+              required
+            />
+          </div>
+
+          <div class="form-group full-width">
+            <label>Address *</label>
+            <textarea id="address" required></textarea>
+          </div>
+        </div>
+
+        <button type="submit">Register Student</button>
+      </form>
 
       <p id="msg"></p>
 
       <h2>Registered Students</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Age</th>
-            <th>Phone</th>
-          </tr>
-        </thead>
-        <tbody id="studentTableBody">
-          <!-- Data will load here -->
-        </tbody>
-      </table>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>University ID</th>
+              <th>Student Name</th>
+              <th>Department</th>
+              <th>Program</th>
+              <th>Year</th>
+              <th>Phone</th>
+              <th>Email</th>
+            </tr>
+          </thead>
+
+          <tbody id="studentTableBody"></tbody>
+        </table>
+      </div>
     </div>
-
-    <script>
-      // Fetch and display students
-      async function loadStudents() {
-        try {
-          const res = await fetch("/students");
-          const students = await res.json();
-          const tbody = document.getElementById("studentTableBody");
-          tbody.innerHTML = "";
-
-          students.forEach((s) => {
-            tbody.innerHTML += `
-                      <tr>
-                          <td>${s.student_id || s.id}</td>
-                          <td>${s.name}</td>
-                          <td>${s.age}</td>
-                          <td>${s.phone || "N/A"}</td>
-                      </tr>
-                  `;
-          });
-        } catch (err) {
-          console.error("Error loading students:", err);
-        }
-      }
-
-      // Load on page open
-      window.onload = loadStudents;
-
-      // Register student function
-      async function registerStudent() {
-        const name = document.getElementById("name").value.trim();
-        const age = document.getElementById("age").value.trim();
-        const phone = document.getElementById("phone").value.trim();
-        const msg = document.getElementById("msg");
-
-        // Fixed: Added proper && logical operators
-        if (!name || !age || !phone) {
-          msg.style.color = "red";
-          msg.innerText = "Please fill out all fields!";
-          return;
-        }
-
-        try {
-          const res = await fetch("/students", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name, age, phone }),
-          });
-
-          const data = await res.json();
-
-          if (res.ok) {
-            msg.style.color = "green";
-            msg.innerText = data.message;
-            document.getElementById("name").value = "";
-            document.getElementById("age").value = "";
-            document.getElementById("phone").value = "";
-            loadStudents(); // Refresh table immediately
-          } else {
-            msg.style.color = "red";
-            msg.innerText = data.message || "Failed to register";
-          }
-        } catch (err) {
-          console.error("Error:", err);
-          msg.style.color = "red";
-          msg.innerText = "Server connection error.";
-        }
-      }
-    </script>
   </body>
 </html>

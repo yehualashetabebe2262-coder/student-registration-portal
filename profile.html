@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Profile | University Portal</title>
+
+    <link rel="stylesheet" href="css/profile.css" />
+    <script src="javascript/profile.js" defer></script>
+  </head>
+
+  <body>
+    <header class="topbar">
+      <h2>University Portal</h2>
+      <a href="dashboard.html" class="back-btn">Back to Dashboard</a>
+    </header>
+
+    <main class="profile-container">
+      <div class="profile-header">
+        <div>
+          <h1>Student Profile</h1>
+          <p>View complete student information</p>
+        </div>
+      </div>
+
+      <section class="profile-card">
+        <div class="student-heading">
+          <div class="avatar" id="studentInitials">ST</div>
+
+          <div>
+            <h2 id="studentName">Loading student...</h2>
+            <p id="universityId"></p>
+          </div>
+        </div>
+
+        <hr />
+
+        <h3>Personal Information</h3>
+
+        <div class="details-grid">
+          <div class="detail-item">
+            <label>First Name</label>
+            <p id="firstName">-</p>
+          </div>
+
+          <div class="detail-item">
+            <label>Middle Name</label>
+            <p id="middleName">-</p>
+          </div>
+
+          <div class="detail-item">
+            <label>Last Name</label>
+            <p id="lastName">-</p>
+          </div>
+
+          <div class="detail-item">
+            <label>Gender</label>
+            <p id="gender">-</p>
+          </div>
+
+          <div class="detail-item">
+            <label>Date of Birth</label>
+            <p id="dateOfBirth">-</p>
+          </div>
+
+          <div class="detail-item">
+            <label>Phone Number</label>
+            <p id="phone">-</p>
+          </div>
+
+          <div class="detail-item">
+            <label>Email Address</label>
+            <p id="email">-</p>
+          </div>
+
+          <div class="detail-item">
+            <label>Address</label>
+            <p id="address">-</p>
+          </div>
+        </div>
+
+        <hr />
+
+        <h3>Academic Information</h3>
+
+        <div class="details-grid">
+          <div class="detail-item">
+            <label>Department</label>
+            <p id="department">-</p>
+          </div>
+
+          <div class="detail-item">
+            <label>Program</label>
+            <p id="program">-</p>
+          </div>
+
+          <div class="detail-item">
+            <label>Year Level</label>
+            <p id="yearLevel">-</p>
+          </div>
+
+          <div class="detail-item">
+            <label>Semester</label>
+            <p id="semester">-</p>
+          </div>
+
+          <div class="detail-item">
+            <label>Academic Year</label>
+            <p id="academicYear">-</p>
+          </div>
+        </div>
+
+        <div class="profile-actions">
+          <button type="button" id="editStudentBtn" class="edit-btn">
+            Edit Student
+          </button>
+
+          <a href="dashboard.html" class="back-link">
+            Back to Student Records
+          </a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
