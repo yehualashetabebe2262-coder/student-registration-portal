@@ -1,0 +1,292 @@
+/* =========================
+   GENERAL STYLING
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6fb;
+  color: #333;
+}
+
+/* =========================
+   TOP NAVIGATION
+========================= */
+.topbar {
+  background: #173b70;
+  color: white;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.back-btn {
+  color: white;
+  text-decoration: none;
+  background: #315b91;
+  padding: 10px 16px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: #4776ad;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+.edit-container {
+  max-width: 1000px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.page-heading {
+  margin-bottom: 25px;
+}
+
+.page-heading h1 {
+  color: #173b70;
+  margin-bottom: 8px;
+}
+
+.page-heading p {
+  color: #777;
+}
+
+/* =========================
+   FORM SECTIONS
+========================= */
+.form-section {
+  background: white;
+  padding: 30px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.form-section h2 {
+  color: #173b70;
+  font-size: 20px;
+  margin-bottom: 25px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+/* =========================
+   FORM GRID
+========================= */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #444;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d6dce5;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #315b91;
+  box-shadow: 0 0 0 3px rgba(49, 91, 145, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+/* Full-width fields */
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* =========================
+   FORM ACTION BUTTONS
+========================= */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.save-btn,
+.cancel-btn {
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.save-btn {
+  background: #173b70;
+  color: white;
+}
+
+.save-btn:hover {
+  background: #24528f;
+}
+
+.cancel-btn {
+  background: #e5e9f0;
+  color: #333;
+}
+
+.cancel-btn:hover {
+  background: #d2d8e2;
+}
+
+/* =========================
+   STATUS MESSAGE
+========================= */
+#editMessage {
+  margin: 15px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+@media (max-width: 650px) {
+  .topbar {
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .topbar h2 {
+    font-size: 18px;
+  }
+
+  .edit-container {
+    margin: 25px auto;
+  }
+
+  .form-section {
+    padding: 20px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .save-btn,
+  .cancel-btn {
+    width: 100%;
+  }
+}
+
+/* Student Photo Upload Section */
+
+.photo-upload-section {
+  display: flex;
+  gap: 50px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.current-photo,
+.new-photo {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.current-photo h3,
+.new-photo h3 {
+  color: #1e3a5f;
+  margin-bottom: 5px;
+}
+
+.photo-preview {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #1e3a5f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f2f5;
+}
+
+.photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#currentPhotoPlaceholder,
+#newPhotoPlaceholder {
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  padding: 10px;
+}
+
+.crop-container {
+  max-width: 400px;
+  max-height: 400px;
+  margin: 15px 0;
+}
+
+.crop-container img {
+  display: block;
+  max-width: 100%;
+}
+
+#editCropControls button {
+  padding: 10px 18px;
+  margin: 8px 5px 8px 0;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #1e3a5f;
+  color: white;
+}
+
+#editCropControls button:hover {
+  opacity: 0.85;
+}

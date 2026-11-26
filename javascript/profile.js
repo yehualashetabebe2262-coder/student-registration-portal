@@ -36,6 +36,7 @@ async function loadStudentProfile() {
   }
 }
 
+// Display student profile information
 function displayStudentProfile(student) {
   const fullName =
     [student.first_name, student.middle_name, student.last_name]
@@ -44,10 +45,17 @@ function displayStudentProfile(student) {
     student.name ||
     "Name unavailable";
 
+  // Function to display text
   function setText(id, value) {
     document.getElementById(id).textContent = value || "Not available";
   }
 
+  // Edit Student button
+  document.getElementById("editStudentBtn").addEventListener("click", () => {
+    window.location.href = `edit-student.html?id=${encodeURIComponent(student.student_id)}`;
+  });
+
+  // Display student information
   setText("studentName", fullName);
   setText("universityId", student.university_id);
   setText("firstName", student.first_name);
@@ -73,4 +81,25 @@ function displayStudentProfile(student) {
     .join("");
 
   setText("studentInitials", initials || "ST");
+
+  // Display student profile photo
+  const studentPhoto = document.getElementById("studentPhotoDisplay");
+  const studentInitials = document.getElementById("studentInitials");
+
+  if (student.photo) {
+    studentPhoto.src = `/${student.photo}`;
+    studentPhoto.style.display = "block";
+
+    studentInitials.style.display = "none";
+
+    // Show initials if photo cannot load
+    studentPhoto.onerror = function () {
+      studentPhoto.style.display = "none";
+      studentInitials.style.display = "flex";
+    };
+  } else {
+    // Show initials when student has no photo
+    studentPhoto.style.display = "none";
+    studentInitials.style.display = "flex";
+  }
 }

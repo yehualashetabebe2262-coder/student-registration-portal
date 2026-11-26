@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Student | University Portal</title>
+
+    <link rel="stylesheet" href="css/edit-student.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <h2>University Portal</h2>
+      <a href="dashboard.html" class="back-btn">Back to Dashboard</a>
+    </header>
+
+    <main class="edit-container">
+      <div class="page-heading">
+        <h1>Edit Student Information</h1>
+        <p>Update the student's personal and academic details.</p>
+      </div>
+
+      <form id="editStudentForm">
+        <!-- Student Profile Photo -->
+        <section class="form-section photo-section">
+          <h2>Student Profile Photo</h2>
+
+          <div class="photo-upload-section">
+            <!-- Current Photo -->
+            <div class="current-photo">
+              <h3>Current Photo</h3>
+
+              <div class="photo-preview">
+                <img
+                  id="currentStudentPhoto"
+                  src=""
+                  alt="Current Student Photo"
+                  style="display: none"
+                />
+
+                <div id="currentPhotoPlaceholder">No Photo Available</div>
+              </div>
+            </div>
+
+            <!-- New Photo -->
+            <div class="new-photo">
+              <h3>Choose New Photo</h3>
+
+              <input type="file" id="editStudentPhoto" accept="image/*" />
+
+              <div id="editCropControls" style="display: none">
+                <h4>Crop Your New Photo</h4>
+
+                <div class="crop-container">
+                  <img id="editCropImage" src="" alt="Crop Student Photo" />
+                </div>
+
+                <button type="button" id="editCropPhotoBtn">Crop Photo</button>
+
+                <button type="button" id="editCancelCropBtn">Cancel</button>
+              </div>
+
+              <!-- New Photo Preview -->
+              <div class="photo-preview">
+                <img
+                  id="newStudentPhotoPreview"
+                  src=""
+                  alt="New Photo Preview"
+                  style="display: none"
+                />
+
+                <div id="newPhotoPlaceholder">New Photo Preview</div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Personal Information -->
+        <section class="form-section">
+          <h2>Personal Information</h2>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="first_name">First Name *</label>
+              <input type="text" id="first_name" name="first_name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="middle_name">Middle Name</label>
+              <input type="text" id="middle_name" name="middle_name" />
+            </div>
+
+            <div class="form-group">
+              <label for="last_name">Last Name *</label>
+              <input type="text" id="last_name" name="last_name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="gender">Gender *</label>
+              <select id="gender" name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="date_of_birth">Date of Birth *</label>
+              <input
+                type="date"
+                id="date_of_birth"
+                name="date_of_birth"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="address">Address *</label>
+              <textarea
+                id="address"
+                name="address"
+                rows="3"
+                required
+              ></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Academic Information -->
+        <section class="form-section">
+          <h2>Academic Information</h2>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="department">Department *</label>
+              <input type="text" id="department" name="department" required />
+            </div>
+
+            <div class="form-group">
+              <label for="program">Program *</label>
+              <input type="text" id="program" name="program" required />
+            </div>
+
+            <div class="form-group">
+              <label for="year_level">Year Level *</label>
+              <select id="year_level" name="year_level" required>
+                <option value="">Select Year</option>
+                <option value="1">Year 1</option>
+                <option value="2">Year 2</option>
+                <option value="3">Year 3</option>
+                <option value="4">Year 4</option>
+                <option value="5">Year 5</option>
+                <option value="6">Year 6</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="semester">Semester *</label>
+              <select id="semester" name="semester" required>
+                <option value="">Select Semester</option>
+                <option value="Semester 1">Semester 1</option>
+                <option value="Semester 2">Semester 2</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="academic_year">Academic Year *</label>
+              <input
+                type="text"
+                id="academic_year"
+                name="academic_year"
+                required
+              />
+            </div>
+          </div>
+        </section>
+
+        <p id="editMessage"></p>
+
+        <div class="form-actions">
+          <button type="submit" class="save-btn">Save Changes</button>
+          <button type="button" id="cancelBtn" class="cancel-btn">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+    <script src="javascript/edit-student.js" defer></script>
+  </body>
+</html>

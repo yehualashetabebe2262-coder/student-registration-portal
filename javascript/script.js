@@ -1,6 +1,16 @@
 console.log("JavaScript file loaded successfully!");
+
+let studentCropper = null;
+let croppedStudentPhoto = null;
+
+// =====================================
+// 1. LOAD STUDENTS
+// =====================================
+
 async function loadStudents() {
   const tbody = document.getElementById("studentTableBody");
+
+  if (!tbody) return;
 
   try {
     const response = await fetch("/students");
@@ -39,9 +49,7 @@ async function loadStudents() {
 
       values.forEach((value) => {
         const cell = document.createElement("td");
-
         cell.textContent = value ?? "";
-
         row.appendChild(cell);
       });
 
@@ -58,29 +66,63 @@ async function loadStudents() {
   }
 }
 
-// Register student
+// =====================================
+// 2. REGISTER STUDENT
+// =====================================
+
 document
   .getElementById("studentForm")
   .addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const msg = document.getElementById("msg");
+    const form = document.getElementById("studentForm");
 
-    const student = {
-      first_name: document.getElementById("first_name").value.trim(),
-      middle_name: document.getElementById("middle_name").value.trim(),
-      last_name: document.getElementById("last_name").value.trim(),
-      gender: document.getElementById("gender").value,
-      date_of_birth: document.getElementById("date_of_birth").value,
-      phone: document.getElementById("phone").value.trim(),
-      email: document.getElementById("email").value.trim(),
-      department: document.getElementById("department").value,
-      program: document.getElementById("program").value.trim(),
-      year_level: document.getElementById("year_level").value,
-      semester: document.getElementById("semester").value,
-      academic_year: document.getElementById("academic_year").value.trim(),
-      address: document.getElementById("address").value.trim(),
-    };
+    const photoInput = document.getElementById("studentPhoto");
+
+    // Require cropping if a photo was selected
+    if (photoInput.files.length > 0 && !croppedStudentPhoto) {
+      msg.style.color = "red";
+      msg.textContent = "Please crop the selected student photo first.";
+      return;
+    }
+
+    // Create FormData
+    const formData = new FormData();
+
+    formData.append(
+      "first_name",
+      document.getElementById("first_name").value.trim(),
+    );
+    formData.append(
+      "middle_name",
+      document.getElementById("middle_name").value.trim(),
+    );
+    formData.append(
+      "last_name",
+      document.getElementById("last_name").value.trim(),
+    );
+    formData.append("gender", document.getElementById("gender").value);
+    formData.append(
+      "date_of_birth",
+      document.getElementById("date_of_birth").value,
+    );
+    formData.append("phone", document.getElementById("phone").value.trim());
+    formData.append("email", document.getElementById("email").value.trim());
+    formData.append("department", document.getElementById("department").value);
+    formData.append("program", document.getElementById("program").value.trim());
+    formData.append("year_level", document.getElementById("year_level").value);
+    formData.append("semester", document.getElementById("semester").value);
+    formData.append(
+      "academic_year",
+      document.getElementById("academic_year").value.trim(),
+    );
+    formData.append("address", document.getElementById("address").value.trim());
+
+    // Attach cropped photo if available
+    if (croppedStudentPhoto) {
+      formData.append("photo", croppedStudentPhoto);
+    }
 
     msg.style.color = "blue";
     msg.textContent = "Registering student...";
@@ -88,12 +130,7 @@ document
     try {
       const response = await fetch("/students", {
         method: "POST",
-
-        headers: {
-          "Content-Type": "application/json",
-        },
-
-        body: JSON.stringify(student),
+        body: formData,
       });
 
       const data = await response.json();
@@ -106,7 +143,13 @@ document
 
       msg.textContent = `${data.message} University ID: ${data.university_id}`;
 
-      document.getElementById("studentForm").reset();
+      form.reset();
+
+      // Reset photo preview
+      croppedStudentPhoto = null;
+
+      document.getElementById("photoPreview").style.display = "none";
+      document.getElementById("photoPlaceholder").style.display = "block";
 
       await loadStudents();
     } catch (error) {
@@ -117,5 +160,113 @@ document
     }
   });
 
-// Load students when page opens
+// =====================================
+// 3. STUDENT PHOTO PREVIEW AND CROPPING
+// =====================================
+
+document.addEventListener("DOMContentLoaded", () => {
+  const photoInput = document.getElementById("studentPhoto");
+  const cropImage = document.getElementById("cropImage");
+  const cropControls = document.getElementById("cropControls");
+
+  const cropPhotoBtn = document.getElementById("cropPhotoBtn");
+  const cancelCropBtn = document.getElementById("cancelCropBtn");
+
+  const photoPreview = document.getElementById("photoPreview");
+  const photoPlaceholder = document.getElementById("photoPlaceholder");
+
+  if (!photoInput) return;
+
+  // Select photo
+  photoInput.addEventListener("change", function (event) {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      alert("Please select a valid image.");
+      photoInput.value = "";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert("Please select an image smaller than 5 MB.");
+      photoInput.value = "";
+      return;
+    }
+
+    croppedStudentPhoto = null;
+
+    const imageURL = URL.createObjectURL(file);
+
+    cropImage.src = imageURL;
+    cropControls.style.display = "block";
+
+    cropImage.onload = function () {
+      if (studentCropper) {
+        studentCropper.destroy();
+      }
+
+      studentCropper = new Cropper(cropImage, {
+        aspectRatio: 1,
+        viewMode: 1,
+        dragMode: "move",
+        autoCropArea: 0.8,
+        responsive: true,
+      });
+    };
+  });
+
+  // Crop photo
+  cropPhotoBtn.addEventListener("click", function () {
+    if (!studentCropper) return;
+
+    const canvas = studentCropper.getCroppedCanvas({
+      width: 400,
+      height: 400,
+    });
+
+    canvas.toBlob(
+      function (blob) {
+        if (!blob) {
+          alert("Unable to crop this photo.");
+          return;
+        }
+
+        croppedStudentPhoto = new File([blob], "student-photo.jpg", {
+          type: "image/jpeg",
+        });
+
+        photoPreview.src = URL.createObjectURL(blob);
+
+        photoPreview.style.display = "block";
+        photoPlaceholder.style.display = "none";
+
+        cropControls.style.display = "none";
+
+        studentCropper.destroy();
+        studentCropper = null;
+      },
+      "image/jpeg",
+      0.9,
+    );
+  });
+
+  // Cancel cropping
+  cancelCropBtn.addEventListener("click", function () {
+    if (studentCropper) {
+      studentCropper.destroy();
+      studentCropper = null;
+    }
+
+    croppedStudentPhoto = null;
+    cropControls.style.display = "none";
+    photoInput.value = "";
+  });
+});
+
+// =====================================
+// 4. LOAD STUDENTS WHEN PAGE OPENS
+// =====================================
+
 window.addEventListener("DOMContentLoaded", loadStudents);

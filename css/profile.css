@@ -161,3 +161,11 @@ hr {
     align-items: flex-start;
   }
 }
+.student-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #1e3a5f;
+  display: block;
+}

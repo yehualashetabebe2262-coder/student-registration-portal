@@ -168,6 +168,16 @@ function displayStudents(students) {
     });
 
     actionCell.appendChild(viewButton);
+    // Delete Student button
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.classList.add("delete-btn");
+
+    deleteButton.addEventListener("click", () => {
+      deleteStudent(student.student_id);
+    });
+
+    actionCell.appendChild(deleteButton);
     row.appendChild(actionCell);
 
     tbody.appendChild(row);
@@ -184,4 +194,34 @@ document.addEventListener("DOMContentLoaded", () => {
 // View student profile
 function viewStudentProfile(studentId) {
   window.location.href = `profile.html?id=${encodeURIComponent(studentId)}`;
+}
+// Delete Student Function
+async function deleteStudent(studentId) {
+  const confirmDelete = confirm(
+    "Are you sure you want to delete this student?",
+  );
+
+  if (!confirmDelete) {
+    return;
+  }
+
+  try {
+    const response = await fetch(`/students/${studentId}`, {
+      method: "DELETE",
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || "Failed to delete student.");
+    }
+
+    alert("Student deleted successfully!");
+
+    loadStudents();
+    loadDashboardStats();
+  } catch (error) {
+    console.error("Delete student error:", error);
+    alert("Unable to delete student. Please try again.");
+  }
 }

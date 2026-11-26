@@ -7,7 +7,11 @@
     <title>Student Registration Portal</title>
 
     <link rel="stylesheet" href="/css/style.css" />
-    <script src="/javascript/script.js" defer></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css"
+    />
   </head>
 
   <body>
@@ -15,6 +19,35 @@
       <h2>Student Registration Portal</h2>
 
       <form id="studentForm">
+        <!-- Student Profile Photo -->
+        <div class="photo-upload-section">
+          <h3>Student Profile Photo</h3>
+
+          <div class="photo-preview">
+            <img
+              id="photoPreview"
+              src=""
+              alt="Student Photo Preview"
+              style="display: none"
+            />
+
+            <div id="photoPlaceholder">Select Student Photo</div>
+          </div>
+
+          <input type="file" id="studentPhoto" accept="image/*" />
+
+          <div id="cropControls" style="display: none">
+            <h4>Crop Your Photo</h4>
+
+            <div class="crop-container">
+              <img id="cropImage" src="" alt="Crop Image" />
+            </div>
+
+            <button type="button" id="cropPhotoBtn">Crop Photo</button>
+
+            <button type="button" id="cancelCropBtn">Cancel</button>
+          </div>
+        </div>
         <div class="form-grid">
           <div class="form-group">
             <label>First Name *</label>
@@ -137,5 +170,7 @@
         </table>
       </div>
     </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+    <script src="/javascript/script.js" defer></script>
   </body>
 </html>
