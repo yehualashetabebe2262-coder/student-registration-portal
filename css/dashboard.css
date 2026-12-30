@@ -56,20 +56,27 @@ body {
 }
 
 .top-header {
+  background: #ffffff;
+  padding: 25px 30px;
+  border-radius: 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  margin-bottom: 35px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e5e7eb;
 }
 
-.top-header h1 {
+/* Header Information */
+.header-info h1 {
   font-size: 28px;
+  color: #1e293b;
   margin-bottom: 8px;
-  color: #172554;
 }
 
-.top-header p {
+.header-info p {
+  font-size: 14px;
   color: #64748b;
 }
 
@@ -191,4 +198,555 @@ tbody tr:hover {
   .statistics {
     grid-template-columns: 1fr;
   }
+}
+/* =====================================
+   STUDENT TABLE ACTION BUTTONS
+===================================== */
+
+/* =====================================
+   STUDENT TABLE ACTION BUTTONS
+===================================== */
+
+.action-cell {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.action-cell button {
+  border: none;
+  padding: 9px 13px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  color: white;
+}
+
+/* View Profile */
+.view-btn {
+  background-color: #2563eb;
+}
+
+.view-btn:hover {
+  background-color: #1d4ed8;
+}
+
+/* Edit */
+.edit-btn {
+  background-color: #16a34a;
+}
+
+.edit-btn:hover {
+  background-color: #15803d;
+}
+
+/* Delete */
+.delete-btn {
+  background-color: #dc2626;
+}
+
+.delete-btn:hover {
+  background-color: #b91c1c;
+}
+
+/* Button animation */
+.action-cell button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.action-cell button:active {
+  transform: scale(0.96);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .action-cell {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .action-cell button {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+}
+
+.action-cell button {
+  border: none;
+  padding: 8px 14px;
+  margin: 3px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+  color: white;
+}
+
+/* View Profile - Blue */
+
+.view-btn:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* Edit - Green */
+.edit-btn {
+  background-color: #16a34a;
+}
+
+.edit-btn:hover {
+  background-color: #15803d;
+  transform: translateY(-1px);
+}
+
+.delete-btn:hover {
+  background-color: #b91c1c;
+  transform: translateY(-1px);
+}
+
+/* Button click effect */
+.action-cell button:active {
+  transform: scale(0.96);
+}
+
+/* Smaller screens */
+@media (max-width: 768px) {
+  .action-cell button {
+    padding: 7px 10px;
+    font-size: 12px;
+    margin: 2px;
+  }
+}
+/* =====================================
+   DASHBOARD HEADER ACTIONS
+===================================== */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Logout Button */
+.logout-btn {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+  background-color: #b91c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.2);
+}
+
+.logout-btn:active {
+  transform: scale(0.96);
+}
+/* Admin Profile Button */
+.profile-btn {
+  background-color: #2563eb;
+  color: white;
+  text-decoration: none;
+  padding: 11px 20px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.profile-btn:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+/* Responsive Header */
+@media (max-width: 600px) {
+  .header-actions {
+    flex-wrap: wrap;
+  }
+}
+/* Export to Excel Button */
+.export-excel-btn {
+  background-color: #15803d;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.export-excel-btn:hover {
+  background-color: #166534;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(21, 128, 61, 0.2);
+}
+
+.export-excel-btn:active {
+  transform: scale(0.96);
+}
+/* Export to PDF Button */
+.export-pdf-btn {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.export-pdf-btn:hover {
+  background-color: #b91c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.2);
+}
+
+.export-pdf-btn:active {
+  transform: scale(0.96);
+}
+/* =====================================
+   MODERN DASHBOARD STATISTICS CARDS
+===================================== */
+
+.statistics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+/* Individual Statistics Card */
+.stat-card {
+  background: #ffffff;
+  padding: 25px 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Hover Effect */
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Statistics Icons */
+.stat-icon {
+  width: 55px;
+  height: 55px;
+  min-width: 55px;
+  border-radius: 12px;
+  background: #eff6ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+/* Statistics Information */
+.stat-info h3 {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.stat-info p {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* Responsive Design */
+@media (max-width: 1000px) {
+  .statistics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .statistics {
+    grid-template-columns: 1fr;
+  }
+}
+/* =====================================
+   TOAST NOTIFICATION SYSTEM
+===================================== */
+
+.toast-container {
+  position: fixed;
+  top: 25px;
+  right: 25px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Individual Notification */
+.toast {
+  min-width: 280px;
+  max-width: 350px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  animation: slideIn 0.3s ease;
+}
+
+/* Success Notification */
+.toast.success {
+  background-color: #16a34a;
+}
+
+/* Error Notification */
+.toast.error {
+  background-color: #dc2626;
+}
+
+/* Warning Notification */
+.toast.warning {
+  background-color: #d97706;
+}
+
+/* Notification Animation */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 550px) {
+  .toast-container {
+    left: 15px;
+    right: 15px;
+    top: 15px;
+  }
+
+  .toast {
+    min-width: auto;
+    max-width: 100%;
+  }
+}
+/* =====================================
+   MODERN STUDENT TABLE
+===================================== */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+thead {
+  background: #f1f5f9;
+}
+
+th {
+  padding: 16px 14px;
+  text-align: left;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+td {
+  padding: 15px 14px;
+  color: #475569;
+  font-size: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Table responsive wrapper */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Mobile table */
+@media (max-width: 768px) {
+  .table-container {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 850px;
+  }
+}
+/* =====================================
+   STUDENT ACTION BUTTONS
+===================================== */
+
+.view-btn,
+.delete-btn {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 7px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin: 3px;
+}
+
+/* View Profile Button */
+.view-btn {
+  background-color: #2563eb;
+}
+
+.view-btn:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(37, 99, 235, 0.2);
+}
+
+/* Delete Button */
+.delete-btn {
+  background-color: #dc2626;
+}
+
+.delete-btn:hover {
+  background-color: #b91c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(220, 38, 38, 0.2);
+}
+/* =====================================
+   SEARCH AND DEPARTMENT FILTER
+===================================== */
+
+.filter-container {
+  display: flex;
+  gap: 15px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.filter-container input,
+.filter-container select {
+  padding: 12px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #334155;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.filter-container input {
+  flex: 1;
+  min-width: 250px;
+}
+
+.filter-container select {
+  min-width: 200px;
+  cursor: pointer;
+}
+
+.filter-container input:focus,
+.filter-container select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.filter-container input::placeholder {
+  color: #94a3b8;
+}
+
+/* Mobile Responsive */
+@media (max-width: 550px) {
+  .filter-container {
+    flex-direction: column;
+  }
+
+  .filter-container input,
+  .filter-container select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+/* =====================================
+   EMPTY STATE MESSAGE
+===================================== */
+
+.empty-state {
+  text-align: center;
+  padding: 45px 20px !important;
+  background-color: #f8fafc;
+}
+
+.empty-state-icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.empty-state h3 {
+  color: #1e293b;
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.empty-state p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.6;
 }

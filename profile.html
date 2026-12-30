@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Student Profile | University Portal</title>
+    <title>Student Profile | High School Management System</title>
 
     <link rel="stylesheet" href="css/profile.css" />
     <script src="javascript/profile.js" defer></script>
@@ -11,7 +11,7 @@
 
   <body>
     <header class="topbar">
-      <h2>University Portal</h2>
+      <h2>High School Management System</h2>
       <a href="dashboard.html" class="back-btn">Back to Dashboard</a>
     </header>
 
@@ -26,6 +26,7 @@
       <section class="profile-card">
         <div class="student-heading">
           <div class="avatar" id="studentInitials">ST</div>
+
           <img
             id="studentPhotoDisplay"
             class="student-photo"
@@ -36,7 +37,7 @@
 
           <div>
             <h2 id="studentName">Loading student...</h2>
-            <p id="universityId"></p>
+            <p id="studentNumber"></p>
           </div>
         </div>
 
@@ -92,28 +93,23 @@
 
         <div class="details-grid">
           <div class="detail-item">
-            <label>Department</label>
-            <p id="department">-</p>
+            <label>Grade</label>
+            <p id="grade">-</p>
           </div>
 
           <div class="detail-item">
-            <label>Program</label>
-            <p id="program">-</p>
+            <label>Section</label>
+            <p id="section">-</p>
           </div>
 
           <div class="detail-item">
-            <label>Year Level</label>
-            <p id="yearLevel">-</p>
+            <label>Enrollment Date</label>
+            <p id="enrollmentDate">-</p>
           </div>
 
           <div class="detail-item">
-            <label>Semester</label>
-            <p id="semester">-</p>
-          </div>
-
-          <div class="detail-item">
-            <label>Academic Year</label>
-            <p id="academicYear">-</p>
+            <label>Student Status</label>
+            <p id="studentStatus">-</p>
           </div>
         </div>
 
@@ -128,5 +124,7 @@
         </div>
       </section>
     </main>
+
+    <div id="toastContainer" class="toast-container"></div>
   </body>
 </html>

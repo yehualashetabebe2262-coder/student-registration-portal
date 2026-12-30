@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Rankings | High School Portal</title>
+    <link rel="stylesheet" href="css/student-rankings.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <div>
+        <h1>Student Rankings</h1>
+        <p>Academic performance and student rankings</p>
+      </div>
+      <a href="admin-dashboard.html" class="back-button">Back to Dashboard</a>
+    </header>
+
+    <main class="container">
+      <section class="filter-card">
+        <h2>Ranking Filters</h2>
+
+        <div class="filter-grid">
+          <div class="form-group">
+            <label for="academicYearSelect">Academic Year</label>
+            <select id="academicYearSelect">
+              <option value="">Loading academic years...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="rankingTypeSelect">Ranking Type</label>
+            <select id="rankingTypeSelect">
+              <option value="semester">Semester Ranking</option>
+              <option value="annual">Annual Ranking</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="semesterFilter">
+            <label for="semesterSelect">Semester</label>
+            <select id="semesterSelect">
+              <option value="">Select semester</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" id="loadRankingsButton">Load Rankings</button>
+      </section>
+
+      <section class="ranking-card">
+        <div class="ranking-heading">
+          <h2>Ranking Results</h2>
+          <p id="rankingDescription">
+            Select your filters and load student rankings.
+          </p>
+        </div>
+
+        <div id="rankingMessage"></div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Student Number</th>
+                <th>Student Name</th>
+                <th>Grade</th>
+                <th>Section</th>
+                <th id="firstSemesterHeading">Average</th>
+                <th id="secondSemesterHeading" style="display: none">
+                  Second Semester
+                </th>
+                <th id="annualAverageHeading" style="display: none">
+                  Annual Average
+                </th>
+                <th>Status</th>
+                <th id="recommendationHeading" style="display: none">
+                  Recommendation
+                </th>
+              </tr>
+            </thead>
+
+            <tbody id="rankingTableBody">
+              <tr>
+                <td colspan="10">No ranking data loaded yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="javascript/student-rankings.js"></script>
+  </body>
+</html>

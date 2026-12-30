@@ -144,45 +144,17 @@
 
           <div class="form-grid">
             <div class="form-group">
-              <label for="department">Department *</label>
-              <input type="text" id="department" name="department" required />
-            </div>
-
-            <div class="form-group">
-              <label for="program">Program *</label>
-              <input type="text" id="program" name="program" required />
-            </div>
-
-            <div class="form-group">
-              <label for="year_level">Year Level *</label>
-              <select id="year_level" name="year_level" required>
-                <option value="">Select Year</option>
-                <option value="1">Year 1</option>
-                <option value="2">Year 2</option>
-                <option value="3">Year 3</option>
-                <option value="4">Year 4</option>
-                <option value="5">Year 5</option>
-                <option value="6">Year 6</option>
+              <label for="grade_id">Grade *</label>
+              <select id="grade_id" name="grade_id" required>
+                <option value="">Loading grades...</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="semester">Semester *</label>
-              <select id="semester" name="semester" required>
-                <option value="">Select Semester</option>
-                <option value="Semester 1">Semester 1</option>
-                <option value="Semester 2">Semester 2</option>
+              <label for="section_id">Section *</label>
+              <select id="section_id" name="section_id" required>
+                <option value="">Select Section</option>
               </select>
-            </div>
-
-            <div class="form-group">
-              <label for="academic_year">Academic Year *</label>
-              <input
-                type="text"
-                id="academic_year"
-                name="academic_year"
-                required
-              />
             </div>
           </div>
         </section>
@@ -198,6 +170,8 @@
       </form>
     </main>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
     <script src="javascript/edit-student.js" defer></script>
   </body>
 </html>

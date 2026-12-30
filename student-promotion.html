@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Promotion Management | High School Portal</title>
+    <link rel="stylesheet" href="css/student-promotion.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <div>
+        <h1>Student Promotion Management</h1>
+        <p>Review annual results and manage student progression</p>
+      </div>
+
+      <a href="admin-dashboard.html" class="back-button"> Back to Dashboard </a>
+    </header>
+
+    <main class="container">
+      <section class="filter-card">
+        <h2>Academic Year Selection</h2>
+
+        <div class="form-group">
+          <label for="academicYearSelect">Source Academic Year</label>
+          <select id="academicYearSelect">
+            <option value="">Loading academic years...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="gradeNumber">Select Grade</label>
+          <select id="gradeNumber">
+            <option value="">Select Grade</option>
+            <option value="9">Grade 9</option>
+            <option value="10">Grade 10</option>
+            <option value="11">Grade 11</option>
+            <option value="12">Grade 12</option>
+          </select>
+        </div>
+
+        <button type="button" id="loadStudentsButton">
+          Load Annual Results
+        </button>
+      </section>
+
+      <section class="promotion-card">
+        <div class="section-heading">
+          <h2>Promotion Decisions</h2>
+          <p>
+            Review each student's annual average and proposed academic status.
+          </p>
+        </div>
+
+        <div id="promotionMessage"></div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Student Number</th>
+                <th>Student Name</th>
+                <th>Grade</th>
+                <th>Section</th>
+                <th>Annual Average</th>
+                <th>Rank</th>
+                <th>Recommendation</th>
+                <th>Decision</th>
+              </tr>
+            </thead>
+
+            <tbody id="promotionTableBody">
+              <tr>
+                <td colspan="8">Select an academic year to begin.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <button type="button" id="processPromotionButton" disabled>
+          Process Approved Decisions
+        </button>
+      </section>
+    </main>
+
+    <script src="javascript/student-promotion.js"></script>
+  </body>
+</html>

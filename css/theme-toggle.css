@@ -1,0 +1,120 @@
+/* Shared Light/Dark theme styles for Administrator, Teacher and Student dashboards.
+   Loaded AFTER the existing dashboard stylesheets. */
+html { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  margin-left: 12px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 7px;
+  background: rgba(0,0,0,.12);
+  color: #fff;
+  font: 600 13px Arial, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.theme-toggle:hover { background: rgba(0,0,0,.24); }
+.theme-toggle:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] .admin-dashboard,
+html[data-theme="dark"] .teacher-dashboard,
+html[data-theme="dark"] .student-dashboard {
+  background: #111827 !important;
+  color: #e5e7eb !important;
+}
+
+html[data-theme="dark"] .admin-main-content,
+html[data-theme="dark"] .teacher-main-content,
+html[data-theme="dark"] .student-main-content {
+  background: #111827 !important;
+  color: #e5e7eb !important;
+}
+
+html[data-theme="dark"] .admin-heading h1,
+html[data-theme="dark"] .dashboard-heading h1,
+html[data-theme="dark"] .stat-info p,
+html[data-theme="dark"] .student-section h2,
+html[data-theme="dark"] .card-heading h2 {
+  color: #e5e7eb !important;
+}
+
+html[data-theme="dark"] .admin-heading p,
+html[data-theme="dark"] .dashboard-heading p,
+html[data-theme="dark"] .card-heading span,
+html[data-theme="dark"] .card-heading p,
+html[data-theme="dark"] .stat-info h3,
+html[data-theme="dark"] .admin-footer,
+html[data-theme="dark"] .teacher-footer,
+html[data-theme="dark"] .dashboard-footer {
+  color: #aeb8c6 !important;
+}
+
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .student-section,
+html[data-theme="dark"] .dashboard-card {
+  background: #1f2937 !important;
+  color: #e5e7eb !important;
+  border-color: #374151 !important;
+  box-shadow: 0 3px 12px rgba(0,0,0,.25) !important;
+}
+
+html[data-theme="dark"] .card-heading {
+  border-bottom-color: #374151 !important;
+}
+html[data-theme="dark"] .stat-icon { background: #26384d !important; }
+
+html[data-theme="dark"] table {
+  background: #1f2937 !important;
+  color: #e5e7eb !important;
+}
+html[data-theme="dark"] thead { background: #263445 !important; }
+html[data-theme="dark"] th {
+  background: #263445 !important;
+  color: #e5e7eb !important;
+}
+html[data-theme="dark"] td {
+  color: #dbe3ed !important;
+  border-bottom-color: #374151 !important;
+}
+html[data-theme="dark"] tbody tr:hover { background: #29384a !important; }
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: #111c2b !important;
+  color: #e5e7eb !important;
+  border-color: #4b5563 !important;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder { color: #9ca3af !important; }
+
+html[data-theme="dark"] .empty-state { color: #d1d5db !important; }
+
+/* Keep the existing blue topbars and dark sidebars unchanged in both themes.
+   Preserve semantic colors on action buttons, status labels and notifications. */
+
+.theme-toggle, .stat-card, .student-section, .dashboard-card,
+.admin-main-content, .teacher-main-content, .student-main-content {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+@media (max-width: 768px) {
+  .theme-toggle {
+    margin-left: auto;
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle, .stat-card, .student-section, .dashboard-card,
+  .admin-main-content, .teacher-main-content, .student-main-content {
+    transition: none;
+  }
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assessment Management</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Assessment Management</h1>
+
+      <p>Configure assessment components and their percentage weights.</p>
+
+      <form id="assessmentForm">
+        <div>
+          <label for="academicYearSelect">Academic Year</label>
+          <select id="academicYearSelect" required>
+            <option value="">Select Academic Year</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="semesterSelect">Semester</label>
+          <select id="semesterSelect" required>
+            <option value="">Select Semester</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="gradeSelect">Grade</label>
+          <select id="gradeSelect" required>
+            <option value="">Select Grade</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="subjectSelect">Subject</label>
+          <select id="subjectSelect" required>
+            <option value="">Select Subject</option>
+          </select>
+        </div>
+
+        <h2>Assessment Components</h2>
+
+        <div>
+          <label for="caWeight">Continuous Assessment (%)</label>
+          <input
+            type="number"
+            id="caWeight"
+            min="0"
+            max="100"
+            step="0.01"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="midtermWeight">Midterm Examination (%)</label>
+          <input
+            type="number"
+            id="midtermWeight"
+            min="0"
+            max="100"
+            step="0.01"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="finalWeight">Final Examination (%)</label>
+          <input
+            type="number"
+            id="finalWeight"
+            min="0"
+            max="100"
+            step="0.01"
+            required
+          />
+        </div>
+
+        <h3 id="totalWeight">Total Weight: 0%</h3>
+
+        <button type="submit">Save Assessment Configuration</button>
+      </form>
+
+      <p id="assessmentMessage"></p>
+    </div>
+
+    <script src="javascript/assessment-management.js"></script>
+  </body>
+</html>

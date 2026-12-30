@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Admin Profile | Student Portal</title>
+
+    <link rel="stylesheet" href="css/admin-profile.css" />
+  </head>
+
+  <body>
+    <div class="profile-container">
+      <div class="profile-card">
+        <h1>Admin Profile</h1>
+        <p class="subtitle">Administrator Account Information</p>
+
+        <div class="profile-avatar">A</div>
+
+        <div class="profile-details">
+          <div class="detail-item">
+            <label>Admin ID</label>
+            <p id="adminId">Loading...</p>
+          </div>
+          <!-- Edit Admin Profile Section -->
+          <div class="edit-profile-section">
+            <h2>Edit Profile</h2>
+            <p>Update your administrator account information.</p>
+
+            <form id="editAdminProfileForm">
+              <div class="form-group">
+                <label for="editUsername">Username</label>
+                <input
+                  type="text"
+                  id="editUsername"
+                  placeholder="Enter your username"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="editEmail">Email Address</label>
+                <input
+                  type="email"
+                  id="editEmail"
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
+
+              <p id="profileMessage"></p>
+
+              <button type="submit" class="edit-profile-btn">
+                Save Profile Changes
+              </button>
+            </form>
+          </div>
+          <div class="detail-item">
+            <label>Username</label>
+            <p id="adminUsername">Loading...</p>
+          </div>
+
+          <div class="detail-item">
+            <label>Email Address</label>
+            <p id="adminEmail">Loading...</p>
+          </div>
+        </div>
+        <!-- Change Password Section -->
+        <div class="change-password-section">
+          <h2>Change Password</h2>
+          <p>Update your administrator account password.</p>
+
+          <form id="changePasswordForm">
+            <div class="form-group">
+              <label for="currentPassword">Current Password</label>
+              <input
+                type="password"
+                id="currentPassword"
+                placeholder="Enter current password"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="newPassword">New Password</label>
+              <input
+                type="password"
+                id="newPassword"
+                placeholder="Enter new password"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword">Confirm New Password</label>
+              <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm new password"
+                required
+              />
+            </div>
+
+            <p id="passwordMessage"></p>
+
+            <button type="submit" class="change-password-btn">
+              Change Password
+            </button>
+          </form>
+        </div>
+        <a href="dashboard.html" class="back-button"> Back to Dashboard </a>
+      </div>
+    </div>
+
+    <script src="javascript/admin-profile.js"></script>
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+  </body>
+</html>

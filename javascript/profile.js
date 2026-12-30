@@ -1,12 +1,19 @@
 document.addEventListener("DOMContentLoaded", loadStudentProfile);
 
+// =====================================
+// LOAD STUDENT PROFILE
+// =====================================
 async function loadStudentProfile() {
   const params = new URLSearchParams(window.location.search);
   const studentId = params.get("id");
 
   if (!studentId) {
-    alert("No student ID was provided.");
-    window.location.href = "dashboard.html";
+    showToast("No student ID was provided.", "error");
+
+    setTimeout(() => {
+      window.location.href = "dashboard.html";
+    }, 1500);
+
     return;
   }
 
@@ -19,58 +26,70 @@ async function loadStudentProfile() {
 
     const students = await response.json();
 
+    // Find student using the correct database ID
     const student = students.find(
-      (item) => String(item.student_id) === studentId,
+      (item) => String(item.id) === String(studentId),
     );
 
     if (!student) {
-      alert("Student record not found.");
-      window.location.href = "dashboard.html";
+      showToast("Student record not found.", "error");
+
+      setTimeout(() => {
+        window.location.href = "dashboard.html";
+      }, 1500);
+
       return;
     }
 
     displayStudentProfile(student);
   } catch (error) {
     console.error("Profile loading error:", error);
-    alert("Unable to load student profile.");
+    showToast("Unable to load student profile.", "error");
   }
 }
 
-// Display student profile information
+// =====================================
+// DISPLAY STUDENT PROFILE
+// =====================================
 function displayStudentProfile(student) {
   const fullName =
     [student.first_name, student.middle_name, student.last_name]
       .filter(Boolean)
-      .join(" ") ||
-    student.name ||
-    "Name unavailable";
+      .join(" ") || "Name unavailable";
 
-  // Function to display text
+  // Display text safely
   function setText(id, value) {
-    document.getElementById(id).textContent = value || "Not available";
+    const element = document.getElementById(id);
+
+    if (element) {
+      element.textContent =
+        value !== null && value !== undefined && value !== ""
+          ? value
+          : "Not available";
+    }
   }
 
-  // Edit Student button
-  document.getElementById("editStudentBtn").addEventListener("click", () => {
-    window.location.href = `edit-student.html?id=${encodeURIComponent(student.student_id)}`;
-  });
-
-  // Display student information
+  // Student information
   setText("studentName", fullName);
-  setText("universityId", student.university_id);
+  setText("studentNumber", student.student_number);
   setText("firstName", student.first_name);
   setText("middleName", student.middle_name);
   setText("lastName", student.last_name);
   setText("gender", student.gender);
-  setText("dateOfBirth", student.date_of_birth);
+  setText("dateOfBirth", formatDate(student.date_of_birth));
   setText("phone", student.phone);
   setText("email", student.email);
   setText("address", student.address);
-  setText("department", student.department);
-  setText("program", student.program);
-  setText("yearLevel", student.year_level);
-  setText("semester", student.semester);
-  setText("academicYear", student.academic_year);
+
+  // Academic information
+  setText(
+    "grade",
+    student.grade_number ? `Grade ${student.grade_number}` : "Not assigned",
+  );
+
+  setText("section", student.section_name);
+  setText("enrollmentDate", formatDate(student.enrollment_date));
+  setText("studentStatus", student.student_status);
 
   // Generate student initials
   const initials = fullName
@@ -82,24 +101,75 @@ function displayStudentProfile(student) {
 
   setText("studentInitials", initials || "ST");
 
-  // Display student profile photo
+  // Display student photo
   const studentPhoto = document.getElementById("studentPhotoDisplay");
+
   const studentInitials = document.getElementById("studentInitials");
 
   if (student.photo) {
     studentPhoto.src = `/${student.photo}`;
     studentPhoto.style.display = "block";
-
     studentInitials.style.display = "none";
 
-    // Show initials if photo cannot load
     studentPhoto.onerror = function () {
       studentPhoto.style.display = "none";
       studentInitials.style.display = "flex";
     };
   } else {
-    // Show initials when student has no photo
     studentPhoto.style.display = "none";
     studentInitials.style.display = "flex";
   }
+
+  // Edit Student button
+  const editStudentBtn = document.getElementById("editStudentBtn");
+
+  if (editStudentBtn) {
+    editStudentBtn.addEventListener("click", () => {
+      window.location.href = `edit-student.html?id=${encodeURIComponent(student.id)}`;
+    });
+  }
+}
+
+// =====================================
+// FORMAT DATES
+// =====================================
+function formatDate(dateValue) {
+  if (!dateValue) {
+    return "Not available";
+  }
+
+  const date = new Date(dateValue);
+
+  if (Number.isNaN(date.getTime())) {
+    return "Not available";
+  }
+
+  return date.toLocaleDateString("en-GB", {
+    timeZone: "Africa/Addis_Ababa",
+  });
+}
+
+// =====================================
+// TOAST NOTIFICATIONS
+// =====================================
+function showToast(message, type = "success") {
+  const toastContainer = document.getElementById("toastContainer");
+
+  if (!toastContainer) return;
+
+  const toast = document.createElement("div");
+
+  toast.className = `toast ${type}`;
+  toast.textContent = message;
+
+  toastContainer.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.opacity = "0";
+    toast.style.transform = "translateX(100%)";
+
+    setTimeout(() => {
+      toast.remove();
+    }, 300);
+  }, 3000);
 }

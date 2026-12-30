@@ -2,10 +2,121 @@ console.log("JavaScript file loaded successfully!");
 
 let studentCropper = null;
 let croppedStudentPhoto = null;
+// Ethiopian phone number validation
+function normalizeEthiopianPhone(phone) {
+  const number = phone.replace(/[\s-]/g, "");
+
+  // Accept local format: 09XXXXXXXX or 07XXXXXXXX
+  // Accept international format: +2519XXXXXXXX or +2517XXXXXXXX
+  const validLocal = /^0[79]\d{8}$/;
+  const validInternational = /^\+251[79]\d{8}$/;
+
+  if (validLocal.test(number)) {
+    return "+251" + number.substring(1);
+  }
+
+  if (validInternational.test(number)) {
+    return number;
+  }
+
+  return null;
+}
 
 // =====================================
-// 1. LOAD STUDENTS
+// LOAD GRADES
 // =====================================
+
+async function loadGrades() {
+  const gradeSelect = document.getElementById("grade_id");
+
+  if (!gradeSelect) return;
+
+  try {
+    const response = await fetch("/grades");
+
+    if (!response.ok) {
+      throw new Error("Failed to load grades");
+    }
+
+    const grades = await response.json();
+
+    gradeSelect.innerHTML = '<option value="">Select Grade</option>';
+
+    grades.forEach((grade) => {
+      const option = document.createElement("option");
+
+      option.value = grade.id;
+      option.textContent = `Grade ${grade.grade_number}`;
+
+      gradeSelect.appendChild(option);
+    });
+  } catch (error) {
+    console.error("Grade loading error:", error);
+    showToast("Unable to load grades.", "error");
+  }
+}
+
+// =====================================
+// LOAD SECTIONS WHEN GRADE CHANGES
+// =====================================
+
+async function loadSections(gradeId) {
+  const sectionSelect = document.getElementById("section_id");
+
+  if (!sectionSelect) return;
+
+  sectionSelect.innerHTML = '<option value="">Select Section</option>';
+
+  if (!gradeId) return;
+
+  try {
+    const response = await fetch("/sections");
+
+    if (!response.ok) {
+      throw new Error("Failed to load sections");
+    }
+
+    const sections = await response.json();
+
+    const filteredSections = sections.filter(
+      (section) => String(section.grade_id) === String(gradeId),
+    );
+
+    filteredSections.forEach((section) => {
+      const option = document.createElement("option");
+
+      option.value = section.id;
+      option.textContent = section.section_name;
+
+      sectionSelect.appendChild(option);
+    });
+  } catch (error) {
+    console.error("Section loading error:", error);
+    showToast("Unable to load sections.", "error");
+  }
+}
+
+// =====================================
+// GRADE CHANGE EVENT
+// =====================================
+
+document.addEventListener("DOMContentLoaded", () => {
+  const gradeSelect = document.getElementById("grade_id");
+
+  if (gradeSelect) {
+    gradeSelect.addEventListener("change", function () {
+      loadSections(this.value);
+    });
+  }
+
+  loadGrades();
+});
+
+// =====================================
+// 1. LOAD HIGH SCHOOL STUDENTS
+// =====================================
+
+let allStudents = [];
 
 async function loadStudents() {
   const tbody = document.getElementById("studentTableBody");
@@ -19,55 +130,87 @@ async function loadStudents() {
       throw new Error("Failed to load students");
     }
 
-    const students = await response.json();
+    allStudents = await response.json();
 
-    tbody.innerHTML = "";
-
-    if (students.length === 0) {
-      tbody.innerHTML = `
-                <tr>
-                    <td colspan="7">No students registered yet.</td>
-                </tr>
-            `;
-      return;
-    }
-
-    students.forEach((student) => {
-      const row = document.createElement("tr");
-
-      const values = [
-        student.university_id,
-        `${student.first_name} ${student.middle_name || ""} ${student.last_name}`
-          .replace(/\s+/g, " ")
-          .trim(),
-        student.department,
-        student.program,
-        student.year_level,
-        student.phone,
-        student.email,
-      ];
-
-      values.forEach((value) => {
-        const cell = document.createElement("td");
-        cell.textContent = value ?? "";
-        row.appendChild(cell);
-      });
-
-      tbody.appendChild(row);
-    });
+    displayStudents(allStudents);
   } catch (error) {
     console.error("Loading error:", error);
 
     tbody.innerHTML = `
-            <tr>
-                <td colspan="7">Unable to load student records.</td>
-            </tr>
-        `;
+      <tr>
+        <td colspan="7">Unable to load student records.</td>
+      </tr>
+    `;
   }
 }
 
 // =====================================
-// 2. REGISTER STUDENT
+// 2. DISPLAY STUDENTS
+// =====================================
+
+function displayStudents(students) {
+  const tbody = document.getElementById("studentTableBody");
+
+  if (!tbody) return;
+
+  tbody.innerHTML = "";
+
+  if (students.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="7">No students found.</td>
+      </tr>
+    `;
+    return;
+  }
+
+  students.forEach((student) => {
+    const row = document.createElement("tr");
+
+    const values = [
+      student.student_number,
+      `${student.first_name} ${student.middle_name || ""} ${student.last_name}`
+        .replace(/\s+/g, " ")
+        .trim(),
+      `Grade ${student.grade_number}`,
+      student.section_name || "Not Assigned",
+      student.phone,
+      student.email,
+      student.student_status,
+    ];
+
+    values.forEach((value) => {
+      const cell = document.createElement("td");
+      cell.textContent = value ?? "";
+      row.appendChild(cell);
+    });
+
+    tbody.appendChild(row);
+  });
+}
+
+// =====================================
+// 3. FILTER STUDENTS BY GRADE
+// =====================================
+
+const gradeFilter = document.getElementById("gradeFilter");
+
+if (gradeFilter) {
+  gradeFilter.addEventListener("change", function () {
+    const selectedGrade = this.value;
+
+    const filteredStudents = selectedGrade
+      ? allStudents.filter(
+          (student) => String(student.grade_number) === selectedGrade,
+        )
+      : allStudents;
+
+    displayStudents(filteredStudents);
+  });
+}
+
+// =====================================
+// 2. REGISTER HIGH SCHOOL STUDENT
 // =====================================
 
 document
@@ -77,17 +220,30 @@ document
 
     const msg = document.getElementById("msg");
     const form = document.getElementById("studentForm");
-
     const photoInput = document.getElementById("studentPhoto");
+    const rawPhone = document.getElementById("phone").value.trim();
 
-    // Require cropping if a photo was selected
-    if (photoInput.files.length > 0 && !croppedStudentPhoto) {
-      msg.style.color = "red";
-      msg.textContent = "Please crop the selected student photo first.";
+    if (!rawPhone) {
+      showToast("Student phone number is required.", "warning");
       return;
     }
 
-    // Create FormData
+    const normalizedPhone = normalizeEthiopianPhone(rawPhone);
+
+    if (!normalizedPhone) {
+      showToast(
+        "Please enter a valid Ethiopian mobile number (09XXXXXXXX, 07XXXXXXXX, +2519XXXXXXXX, or +2517XXXXXXXX).",
+        "warning",
+      );
+      return;
+    }
+
+    // Require cropping if a photo was selected
+    if (photoInput.files.length > 0 && !croppedStudentPhoto) {
+      showToast("Please crop the selected student photo first.", "warning");
+      return;
+    }
+
     const formData = new FormData();
 
     formData.append(
@@ -102,24 +258,26 @@ document
       "last_name",
       document.getElementById("last_name").value.trim(),
     );
+
     formData.append("gender", document.getElementById("gender").value);
     formData.append(
       "date_of_birth",
       document.getElementById("date_of_birth").value,
     );
-    formData.append("phone", document.getElementById("phone").value.trim());
+
+    formData.append("phone", normalizedPhone);
     formData.append("email", document.getElementById("email").value.trim());
-    formData.append("department", document.getElementById("department").value);
-    formData.append("program", document.getElementById("program").value.trim());
-    formData.append("year_level", document.getElementById("year_level").value);
-    formData.append("semester", document.getElementById("semester").value);
+
+    formData.append("grade_id", document.getElementById("grade_id").value);
+    formData.append("section_id", document.getElementById("section_id").value);
+
     formData.append(
-      "academic_year",
-      document.getElementById("academic_year").value.trim(),
+      "enrollment_date",
+      document.getElementById("enrollment_date").value,
     );
     formData.append("address", document.getElementById("address").value.trim());
 
-    // Attach cropped photo if available
+    // Attach cropped photo
     if (croppedStudentPhoto) {
       formData.append("photo", croppedStudentPhoto);
     }
@@ -139,9 +297,12 @@ document
         throw new Error(data.message || "Registration failed");
       }
 
-      msg.style.color = "green";
+      showToast(
+        `${data.message} Student Number: ${data.student_number}`,
+        "success",
+      );
 
-      msg.textContent = `${data.message} University ID: ${data.university_id}`;
+      msg.textContent = "";
 
       form.reset();
 
@@ -151,12 +312,17 @@ document
       document.getElementById("photoPreview").style.display = "none";
       document.getElementById("photoPlaceholder").style.display = "block";
 
+      // Reset section dropdown
+      document.getElementById("section_id").innerHTML =
+        '<option value="">Select Section</option>';
+
       await loadStudents();
     } catch (error) {
       console.error("Registration error:", error);
 
-      msg.style.color = "red";
-      msg.textContent = error.message || "Server connection error.";
+      showToast(error.message || "Server connection error.", "error");
+
+      msg.textContent = "";
     }
   });
 
@@ -270,3 +436,28 @@ document.addEventListener("DOMContentLoaded", () => {
 // =====================================
 
 window.addEventListener("DOMContentLoaded", loadStudents);
+// =====================================
+// TOAST NOTIFICATION FUNCTION
+// =====================================
+
+function showToast(message, type = "success") {
+  const toastContainer = document.getElementById("toastContainer");
+
+  if (!toastContainer) return;
+
+  const toast = document.createElement("div");
+
+  toast.className = `toast ${type}`;
+  toast.textContent = message;
+
+  toastContainer.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.opacity = "0";
+    toast.style.transform = "translateX(100%)";
+
+    setTimeout(() => {
+      toast.remove();
+    }, 300);
+  }, 3000);
+}

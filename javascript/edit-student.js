@@ -27,6 +27,8 @@ document.addEventListener("DOMContentLoaded", () => {
 // 3. LOAD SELECTED STUDENT
 // =====================================
 
+let availableSections = [];
+
 async function loadStudentForEditing() {
   const params = new URLSearchParams(window.location.search);
   const studentId = params.get("id");
@@ -46,8 +48,9 @@ async function loadStudentForEditing() {
 
     const students = await response.json();
 
+    // Use the correct database ID
     const student = students.find(
-      (item) => String(item.student_id) === studentId,
+      (item) => String(item.id) === String(studentId),
     );
 
     if (!student) {
@@ -56,11 +59,65 @@ async function loadStudentForEditing() {
       return;
     }
 
+    await loadAcademicOptions(student);
     fillEditForm(student);
   } catch (error) {
     console.error("Error loading student:", error);
     alert("Failed to load student information.");
   }
+}
+
+// =====================================
+// LOAD GRADES AND SECTIONS
+// =====================================
+
+async function loadAcademicOptions(student) {
+  const gradeSelect = document.getElementById("grade_id");
+  const sectionSelect = document.getElementById("section_id");
+
+  const [gradeResponse, sectionResponse] = await Promise.all([
+    fetch("/grades"),
+    fetch("/sections"),
+  ]);
+
+  if (!gradeResponse.ok || !sectionResponse.ok) {
+    throw new Error("Unable to load grades or sections.");
+  }
+
+  const grades = await gradeResponse.json();
+  availableSections = await sectionResponse.json();
+
+  gradeSelect.innerHTML = '<option value="">Select Grade</option>';
+
+  grades.forEach((grade) => {
+    const option = document.createElement("option");
+    option.value = grade.id;
+    option.textContent = `Grade ${grade.grade_number}`;
+    gradeSelect.appendChild(option);
+  });
+
+  function populateSections(gradeId, selectedSectionId = "") {
+    sectionSelect.innerHTML = '<option value="">Select Section</option>';
+
+    availableSections
+      .filter((section) => String(section.grade_id) === String(gradeId))
+      .forEach((section) => {
+        const option = document.createElement("option");
+        option.value = section.id;
+        option.textContent = section.section_name;
+        sectionSelect.appendChild(option);
+      });
+
+    sectionSelect.value = selectedSectionId || "";
+  }
+
+  gradeSelect.addEventListener("change", () => {
+    populateSections(gradeSelect.value);
+  });
+
+  gradeSelect.value = student.grade_id || "";
+
+  populateSections(student.grade_id, student.section_id);
 }
 
 // =====================================
@@ -85,16 +142,6 @@ function fillEditForm(student) {
   document.getElementById("email").value = student.email || "";
 
   document.getElementById("address").value = student.address || "";
-
-  document.getElementById("department").value = student.department || "";
-
-  document.getElementById("program").value = student.program || "";
-
-  document.getElementById("year_level").value = student.year_level || "";
-
-  document.getElementById("semester").value = student.semester || "";
-
-  document.getElementById("academic_year").value = student.academic_year || "";
 
   // Display existing student photo
   const currentPhoto = document.getElementById("currentStudentPhoto");
@@ -273,14 +320,10 @@ document
     event.preventDefault();
 
     const params = new URLSearchParams(window.location.search);
-
     const studentId = params.get("id");
-
-    const message = document.getElementById("editMessage");
 
     const saveButton = document.querySelector(".save-btn");
 
-    // Prepare FormData
     const formData = new FormData();
 
     formData.append(
@@ -311,60 +354,66 @@ document
 
     formData.append("address", document.getElementById("address").value.trim());
 
-    formData.append("department", document.getElementById("department").value);
+    formData.append("grade_id", document.getElementById("grade_id").value);
 
-    formData.append("program", document.getElementById("program").value);
+    formData.append("section_id", document.getElementById("section_id").value);
 
-    formData.append("year_level", document.getElementById("year_level").value);
-
-    formData.append("semester", document.getElementById("semester").value);
-
-    formData.append(
-      "academic_year",
-      document.getElementById("academic_year").value.trim(),
-    );
-
-    // Add new cropped photo only if selected
+    // Include a new photo only if one was cropped
     if (croppedStudentPhoto) {
       formData.append("photo", croppedStudentPhoto);
     }
 
     try {
       saveButton.disabled = true;
-
       saveButton.textContent = "Saving...";
 
       const response = await fetch(`/students/${studentId}`, {
         method: "PUT",
-
         body: formData,
       });
 
-      const responseText = await response.text();
-
-      console.log("Server response:", responseText);
+      const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(responseText || "Failed to update student.");
+        throw new Error(result.message || "Failed to update student.");
       }
 
-      message.textContent = "Student updated successfully!";
+      showToast("Student updated successfully!", "success");
 
-      message.style.color = "green";
-
-      // Return to profile page
       setTimeout(() => {
         window.location.href = `profile.html?id=${encodeURIComponent(studentId)}`;
       }, 1000);
     } catch (error) {
       console.error("Update error:", error);
-
-      message.textContent = error.message || "Something went wrong.";
-
-      message.style.color = "red";
+      showToast(error.message || "Something went wrong.", "error");
     } finally {
       saveButton.disabled = false;
-
       saveButton.textContent = "Save Changes";
     }
   });
+
+// =====================================
+// TOAST NOTIFICATION FUNCTION
+// =====================================
+
+function showToast(message, type = "success") {
+  const toastContainer = document.getElementById("toastContainer");
+
+  if (!toastContainer) return;
+
+  const toast = document.createElement("div");
+
+  toast.className = `toast ${type}`;
+  toast.textContent = message;
+
+  toastContainer.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.opacity = "0";
+    toast.style.transform = "translateX(100%)";
+
+    setTimeout(() => {
+      toast.remove();
+    }, 300);
+  }, 3000);
+}

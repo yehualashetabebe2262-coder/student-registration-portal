@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grade & Section Management</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Grade & Section Management</h1>
+      <p>Manage Grades 9–12 and their sections.</p>
+    </header>
+
+    <main class="grade-management-container">
+      <section class="grade-section">
+        <h2>Manage Sections</h2>
+
+        <form id="sectionForm">
+          <div class="form-group">
+            <label for="gradeSelect">Select Grade</label>
+            <select id="gradeSelect" required>
+              <option value="">Choose Grade</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="sectionName">Section Name</label>
+            <input
+              type="text"
+              id="sectionName"
+              placeholder="Example: A"
+              required
+            />
+          </div>
+
+          <button type="submit">Add Section</button>
+        </form>
+      </section>
+
+      <section class="grade-section">
+        <h2>Existing Sections</h2>
+
+        <div id="sectionsContainer">
+          <p>Select a grade to view its sections.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="javascript/grade-management.js"></script>
+  </body>
+</html>

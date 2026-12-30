@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Teacher Management</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>Teacher Management</h1>
+      <p>Register and manage teachers at your school.</p>
+    </header>
+
+    <main class="grade-management-container">
+      <!-- Register Teacher -->
+      <section class="grade-section">
+        <h2>Register New Teacher</h2>
+
+        <form id="teacherForm">
+          <div class="form-group">
+            <label for="employeeNumber">Employee Number</label>
+            <input
+              type="text"
+              id="employeeNumber"
+              placeholder="Example: TCH0001"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" required />
+          </div>
+
+          <div class="form-group">
+            <label for="middleName">Middle Name</label>
+            <input type="text" id="middleName" />
+          </div>
+
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" required />
+          </div>
+
+          <div class="form-group">
+            <label for="gender">Gender</label>
+            <select id="gender" required>
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="dateOfBirth">Date of Birth</label>
+            <input type="date" id="dateOfBirth" />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input
+              type="tel"
+              id="phone"
+              placeholder="09XXXXXXXX or +2519XXXXXXXX"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="address">Address</label>
+            <textarea id="address"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="hireDate">Hire Date</label>
+            <input type="date" id="hireDate" />
+          </div>
+
+          <div class="form-group">
+            <label for="teacherPhoto">Teacher Photo</label>
+            <input type="file" id="teacherPhoto" accept="image/*" />
+          </div>
+
+          <button type="submit">Register Teacher</button>
+        </form>
+      </section>
+
+      <!-- Existing Teachers -->
+      <section class="grade-section">
+        <h2>Registered Teachers</h2>
+
+        <div id="teachersContainer">Loading teachers...</div>
+      </section>
+    </main>
+
+    <script src="javascript/teacher-management.js"></script>
+  </body>
+</html>

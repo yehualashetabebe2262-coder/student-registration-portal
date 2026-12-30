@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Student Dashboard | High School Management System</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/student-dashboard.css" />
+    <link rel="stylesheet" href="css/theme-toggle.css" />
+    <script src="javascript/theme-toggle.js" defer></script>
+  </head>
+
+  <body class="student-dashboard">
+    <!-- Top Navigation -->
+    <header class="student-topbar">
+      <div class="school-brand">
+        <button id="sidebarToggle" class="sidebar-toggle" type="button">
+          ☰
+        </button>
+        <h2>HIGH SCHOOL MANAGEMENT SYSTEM</h2>
+      </div>
+
+      <div class="topbar-user">
+        <span>Student Portal</span>
+      </div>
+    </header>
+
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="student-sidebar" id="studentSidebar">
+        <div class="sidebar-profile">
+          <div class="profile-placeholder">S</div>
+          <h3>Student Portal</h3>
+          <p>Student Account</p>
+        </div>
+
+        <nav class="sidebar-navigation">
+          <a href="#dashboardOverview" class="sidebar-link active">
+            <span>▦</span> Dashboard
+          </a>
+
+          <a href="#studentProfileSection" class="sidebar-link">
+            <span>👤</span> My Profile
+          </a>
+
+          <a href="#studentSubjectsSection" class="sidebar-link">
+            <span>📚</span> My Subjects
+          </a>
+
+          <a href="#studentResultsSection" class="sidebar-link">
+            <span>📊</span> Academic Results
+          </a>
+
+          <a href="#academicHistorySection" class="sidebar-link">
+            <span>📖</span> Academic History
+          </a>
+
+          <button id="studentLogoutBtn" class="sidebar-logout">
+            <span>↪</span> Logout
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Main Dashboard -->
+      <main class="student-main-content">
+        <div class="dashboard-heading" id="dashboardOverview">
+          <div>
+            <h1>Student Dashboard</h1>
+            <p>Welcome to your student information portal.</p>
+          </div>
+        </div>
+
+        <!-- Student Profile -->
+        <section class="dashboard-card" id="studentProfileSection">
+          <div class="card-heading">
+            <h2>My Profile</h2>
+            <p>Personal Information</p>
+          </div>
+
+          <div class="card-content" id="studentProfile">
+            <p>Loading student information...</p>
+          </div>
+        </section>
+
+        <!-- Academic Information -->
+        <section class="dashboard-card">
+          <div class="card-heading">
+            <h2>My Academic Information</h2>
+            <p>Current Academic Placement</p>
+          </div>
+
+          <div class="card-content" id="academicInformation">
+            <p>Loading academic information...</p>
+          </div>
+        </section>
+
+        <!-- Subjects -->
+        <section class="dashboard-card" id="studentSubjectsSection">
+          <div class="card-heading">
+            <h2>My Subjects</h2>
+            <p>Subjects assigned to your grade</p>
+          </div>
+
+          <div class="card-content" id="studentSubjects">
+            <p>Your enrolled subjects will appear here.</p>
+          </div>
+        </section>
+
+        <!-- Results -->
+        <section class="dashboard-card" id="studentResultsSection">
+          <div class="card-heading">
+            <h2>My Academic Results</h2>
+            <p>Assessment Marks and Semester Results</p>
+          </div>
+
+          <div class="card-content" id="studentResults">
+            <p>Your assessment marks and results will appear here.</p>
+          </div>
+        </section>
+
+        <!-- Academic History -->
+        <section class="dashboard-card" id="academicHistorySection">
+          <div class="card-heading">
+            <h2>My Academic History</h2>
+            <p>Your Previous Academic Records</p>
+          </div>
+
+          <div class="card-content" id="academicHistory">
+            <p>Your previous academic records will appear here.</p>
+          </div>
+        </section>
+
+        <footer class="dashboard-footer">
+          <p>High School Management System &copy; 2026</p>
+        </footer>
+      </main>
+    </div>
+
+    <script src="javascript/student-dashboard.js"></script>
+  </body>
+</html>

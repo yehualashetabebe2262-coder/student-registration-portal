@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Subject Management</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>Subject Management</h1>
+      <p>Manage school subjects for Grades 9–12.</p>
+    </header>
+
+    <main class="grade-management-container">
+      <!-- Add Subject -->
+      <section class="grade-section">
+        <h2>Add New Subject</h2>
+
+        <form id="subjectForm">
+          <div class="form-group">
+            <label for="subjectCode">Subject Code</label>
+
+            <input
+              type="text"
+              id="subjectCode"
+              placeholder="Example: MATH101"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="subjectName">Subject Name</label>
+
+            <input
+              type="text"
+              id="subjectName"
+              placeholder="Example: Mathematics"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="subjectDescription">Description</label>
+
+            <textarea
+              id="subjectDescription"
+              placeholder="Enter subject description"
+            ></textarea>
+          </div>
+
+          <button type="submit">Add Subject</button>
+        </form>
+      </section>
+
+      <!-- Existing Subjects -->
+      <section class="grade-section">
+        <h2>Existing Subjects</h2>
+
+        <div id="subjectsContainer">Loading subjects...</div>
+      </section>
+
+      <!-- Assign Subjects to Grades -->
+      <section class="grade-section">
+        <h2>Assign Subjects to Grades</h2>
+
+        <form id="assignSubjectForm">
+          <div class="form-group">
+            <label for="gradeSelect">Select Grade</label>
+
+            <select id="gradeSelect" required>
+              <option value="">Choose Grade</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="subjectSelect">Select Subject</label>
+
+            <select id="subjectSelect" required>
+              <option value="">Choose Subject</option>
+            </select>
+          </div>
+
+          <button type="submit">Assign Subject</button>
+        </form>
+      </section>
+
+      <!-- Subjects by Grade -->
+      <section class="grade-section">
+        <h2>Subjects Assigned to Grade</h2>
+
+        <div id="gradeSubjectsContainer">
+          Select a grade to view its subjects.
+        </div>
+      </section>
+    </main>
+
+    <script src="javascript/subject-management.js"></script>
+  </body>
+</html>

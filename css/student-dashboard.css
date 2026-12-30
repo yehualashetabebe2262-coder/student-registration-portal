@@ -1,0 +1,274 @@
+/* =====================================
+   STUDENT DASHBOARD DESIGN
+===================================== */
+
+.student-dashboard {
+  margin: 0;
+  padding: 0;
+  background: #edf1f7;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+/* TOP NAVIGATION */
+
+.student-topbar {
+  height: 75px;
+  background: #3787ad;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.school-brand {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.school-brand h2 {
+  font-size: 19px;
+  margin: 0;
+  color: white;
+}
+
+.sidebar-toggle {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.topbar-user {
+  font-size: 14px;
+  color: white;
+}
+
+/* DASHBOARD LAYOUT */
+
+.dashboard-layout {
+  display: flex;
+  min-height: calc(100vh - 75px);
+}
+
+/* SIDEBAR */
+
+.student-sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: #202b31;
+  color: white;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-profile {
+  padding: 30px 15px;
+  text-align: center;
+  background: #192329;
+  border-bottom: 1px solid #35434a;
+}
+
+.profile-placeholder {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: #3787ad;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  color: white;
+  border: 3px solid white;
+}
+
+.sidebar-profile h3 {
+  margin: 5px 0;
+  font-size: 16px;
+}
+
+.sidebar-profile p {
+  color: #aebbc1;
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.sidebar-navigation {
+  display: flex;
+  flex-direction: column;
+  padding: 15px 0;
+}
+
+.sidebar-link,
+.sidebar-logout {
+  display: block;
+  padding: 16px 22px;
+  color: #dce4e8;
+  text-decoration: none;
+  font-size: 14px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sidebar-link span,
+.sidebar-logout span {
+  margin-right: 12px;
+  font-size: 17px;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active,
+.sidebar-logout:hover {
+  background: #3787ad;
+  color: white;
+}
+
+.sidebar-logout {
+  margin-top: 15px;
+  border-top: 1px solid #35434a;
+}
+
+/* MAIN CONTENT */
+
+.student-main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+}
+
+.dashboard-heading {
+  margin-bottom: 25px;
+}
+
+.dashboard-heading h1 {
+  margin: 0 0 8px;
+  font-size: 27px;
+  color: #263d4b;
+}
+
+.dashboard-heading p {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+}
+
+/* DASHBOARD CARDS */
+
+.dashboard-card {
+  background: white;
+  border-radius: 6px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  border-top: 4px solid #3787ad;
+}
+
+.card-heading {
+  padding: 22px;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.card-heading h2 {
+  margin: 0 0 7px;
+  font-size: 21px;
+  color: #344b59;
+}
+
+.card-heading p {
+  margin: 0;
+  font-size: 13px;
+  color: #888;
+}
+
+.card-content {
+  padding: 22px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.card-content p {
+  margin: 8px 0;
+}
+
+/* FOOTER */
+
+.dashboard-footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+  font-size: 13px;
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+  .student-topbar {
+    height: 65px;
+    padding: 0 15px;
+  }
+
+  .school-brand h2 {
+    font-size: 13px;
+  }
+
+  .topbar-user {
+    font-size: 12px;
+  }
+
+  .dashboard-layout {
+    display: block;
+    position: relative;
+  }
+
+  .student-sidebar {
+    position: fixed;
+    top: 65px;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    z-index: 1000;
+    transform: translateX(-100%);
+    overflow-y: auto;
+  }
+
+  .student-sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  .student-main-content {
+    padding: 18px 12px;
+  }
+
+  .dashboard-heading h1 {
+    font-size: 23px;
+  }
+
+  .card-heading {
+    padding: 17px;
+  }
+
+  .card-content {
+    padding: 17px;
+  }
+
+  .card-heading h2 {
+    font-size: 19px;
+  }
+}
+
+@media (min-width: 769px) {
+  .student-sidebar {
+    position: sticky;
+    top: 0;
+    height: calc(100vh - 75px);
+    overflow-y: auto;
+  }
+}

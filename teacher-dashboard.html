@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Teacher Dashboard - High School Management System</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/teacher-dashboard.css" />
+    <link rel="stylesheet" href="css/theme-toggle.css" />
+    <script src="javascript/theme-toggle.js" defer></script>
+  </head>
+
+  <body class="teacher-dashboard">
+    <!-- Top Navigation -->
+    <header class="teacher-topbar">
+      <button id="sidebarToggle" class="sidebar-toggle">☰</button>
+
+      <h2>HIGH SCHOOL MANAGEMENT SYSTEM</h2>
+
+      <div class="topbar-user">Teacher Portal</div>
+    </header>
+
+    <div class="teacher-layout">
+      <!-- Sidebar -->
+      <aside class="teacher-sidebar" id="teacherSidebar">
+        <div class="sidebar-profile">
+          <div class="profile-placeholder">T</div>
+          <h3>Teacher Portal</h3>
+          <p>Teacher Account</p>
+        </div>
+
+        <nav class="sidebar-navigation">
+          <a href="#dashboardOverview" class="sidebar-link"> ▦ Dashboard </a>
+
+          <a href="#teacherProfileSection" class="sidebar-link">
+            👤 My Profile
+          </a>
+
+          <a href="#assignedClassesSection" class="sidebar-link">
+            🏫 My Classes
+          </a>
+
+          <a href="#assignedSubjectsSection" class="sidebar-link">
+            📚 My Subjects
+          </a>
+
+          <button id="teacherLogoutBtn" class="sidebar-logout">↪ Logout</button>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="teacher-main-content" id="dashboardOverview">
+        <div class="dashboard-heading">
+          <h1>Teacher Dashboard</h1>
+          <p>Welcome to your teacher information portal.</p>
+        </div>
+
+        <!-- Teacher Profile -->
+        <section class="dashboard-card" id="teacherProfileSection">
+          <div class="card-heading">
+            <h2>My Profile</h2>
+            <span>Personal Information</span>
+          </div>
+
+          <div class="card-content" id="teacherProfile">
+            <p>Loading teacher information...</p>
+          </div>
+        </section>
+
+        <!-- Assigned Classes -->
+        <section class="dashboard-card" id="assignedClassesSection">
+          <div class="card-heading">
+            <h2>My Assigned Classes</h2>
+            <span>Classes assigned to you</span>
+          </div>
+
+          <div class="card-content" id="assignedClasses">
+            <p>Your assigned classes will appear here.</p>
+          </div>
+        </section>
+
+        <!-- Assigned Subjects -->
+        <section class="dashboard-card" id="assignedSubjectsSection">
+          <div class="card-heading">
+            <h2>My Assigned Subjects</h2>
+            <span>Subjects you teach</span>
+          </div>
+
+          <div class="card-content" id="assignedSubjects">
+            <p>Your assigned subjects will appear here.</p>
+          </div>
+        </section>
+        <!-- Student Marks Entry -->
+        <section class="dashboard-card" id="marksEntrySection">
+          <div class="card-heading">
+            <h2>Enter Student Marks</h2>
+            <span>Record assessment marks for your assigned classes</span>
+          </div>
+
+          <div class="card-content">
+            <div id="marksAssignmentSelection">
+              <div class="form-group">
+                <label for="marksAssignmentSelect"
+                  >Select Class and Subject</label
+                >
+                <select id="marksAssignmentSelect">
+                  <option value="">Choose an assigned class and subject</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="marksStudentList">
+              <p>
+                Please choose an assigned class and subject to load students.
+              </p>
+            </div>
+            <div class="form-actions">
+              <button type="button" id="saveMarksBtn" class="btn btn-primary">
+                Save Marks
+              </button>
+              <span id="marksSaveMessage"></span>
+            </div>
+          </div>
+        </section>
+
+        <footer class="teacher-footer">
+          High School Management System © 2026
+        </footer>
+      </main>
+    </div>
+
+    <script src="javascript/teacher-dashboard.js"></script>
+  </body>
+</html>

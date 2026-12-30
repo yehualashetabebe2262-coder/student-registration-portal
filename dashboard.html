@@ -4,82 +4,185 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Student Management Dashboard</title>
+    <title>Administrator Dashboard - High School Management System</title>
 
+    <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/admin-dashboard.css" />
+    <link rel="stylesheet" href="css/theme-toggle.css" />
+
     <script src="javascript/dashboard.js" defer></script>
+    <script src="javascript/theme-toggle.js" defer></script>
   </head>
 
-  <body>
-    <div class="dashboard-container">
-      <!-- Sidebar -->
-      <aside class="sidebar">
-        <h2>University Portal</h2>
+  <body class="admin-dashboard">
+    <!-- Top Navigation -->
+    <header class="admin-topbar">
+      <button id="sidebarToggle" class="admin-sidebar-toggle">☰</button>
 
-        <nav>
-          <a href="dashboard.html" class="active">Dashboard</a>
-          <a href="index.html">Register Student</a>
-          <a href="#students">Student Records</a>
+      <h2>HIGH SCHOOL MANAGEMENT SYSTEM</h2>
+
+      <div class="admin-topbar-user">Administrator Portal</div>
+    </header>
+
+    <div class="admin-layout">
+      <!-- Sidebar -->
+      <aside class="admin-sidebar" id="adminSidebar">
+        <div class="admin-sidebar-profile">
+          <div class="admin-profile-placeholder">A</div>
+          <h3>Administrator</h3>
+          <p>Admin Account</p>
+        </div>
+
+        <nav class="admin-sidebar-navigation">
+          <a href="dashboard.html" class="admin-sidebar-link active">
+            ▦ Dashboard
+          </a>
+
+          <a href="index.html" class="admin-sidebar-link">
+            ➕ Register Student
+          </a>
+
+          <a href="#students" class="admin-sidebar-link">
+            👨‍🎓 Student Records
+          </a>
+
+          <a href="grade-management.html" class="admin-sidebar-link">
+            🏫 Grade & Section Management
+          </a>
+
+          <a href="subject-management.html" class="admin-sidebar-link">
+            📚 Subject Management
+          </a>
+
+          <a href="teacher-management.html" class="admin-sidebar-link">
+            👨‍🏫 Teacher Management
+          </a>
+
+          <a href="teacher-account-management.html" class="admin-sidebar-link">
+            🔐 Teacher Account Management
+          </a>
+
+          <a href="student-account-management.html" class="admin-sidebar-link">
+            🔐 Student Account Management
+          </a>
+
+          <a
+            href="teacher-assignment-management.html"
+            class="admin-sidebar-link"
+          >
+            📋 Teacher Assignments
+          </a>
+
+          <a href="assessment-management.html" class="admin-sidebar-link">
+            📊 Assessment Management
+          </a>
+
+          <a href="student-rankings.html" class="admin-sidebar-link">
+            🏆 Student Rankings
+          </a>
+          <a href="student-promotion.html" class="admin-sidebar-link">
+            🎓 Student Promotion
+          </a>
+          <a href="admin-profile.html" class="admin-sidebar-link">
+            👤 Admin Profile
+          </a>
+
+          <button type="button" id="logoutButton" class="logout-btn">
+            ↪ Logout
+          </button>
         </nav>
       </aside>
 
       <!-- Main Content -->
-      <main class="main-content">
-        <header class="top-header">
-          <div>
-            <h1>Student Dashboard</h1>
-            <p>Welcome to the Student Management System</p>
-          </div>
-
-          <a href="index.html" class="register-btn"> + Register Student </a>
-        </header>
-        <div class="filter-container">
-          <input
-            type="text"
-            id="studentSearch"
-            placeholder="Search by student name or University ID..."
-          />
-
-          <select id="departmentFilter">
-            <option value="">All Departments</option>
-          </select>
+      <main class="admin-main-content">
+        <div class="admin-heading">
+          <h1>Administrator Dashboard</h1>
+          <p id="adminWelcome">Welcome to the High School Management System.</p>
         </div>
-        <!-- Statistics Cards -->
+
+        <!-- Dashboard Statistics -->
         <section class="statistics">
           <div class="stat-card">
-            <h3>Total Students</h3>
-            <p id="totalStudents">0</p>
+            <div class="stat-icon">👨‍🎓</div>
+            <div class="stat-info">
+              <h3>Total Students</h3>
+              <p id="totalStudents">0</p>
+            </div>
           </div>
 
           <div class="stat-card">
-            <h3>Male Students</h3>
-            <p id="maleStudents">0</p>
+            <div class="stat-icon">🏫</div>
+            <div class="stat-info">
+              <h3>Total Grades</h3>
+              <p id="totalGrades">0</p>
+            </div>
           </div>
 
           <div class="stat-card">
-            <h3>Female Students</h3>
-            <p id="femaleStudents">0</p>
+            <div class="stat-icon">👨</div>
+            <div class="stat-info">
+              <h3>Male Students</h3>
+              <p id="maleStudents">0</p>
+            </div>
           </div>
 
           <div class="stat-card">
-            <h3>Departments</h3>
-            <p id="totalDepartments">0</p>
+            <div class="stat-icon">👩</div>
+            <div class="stat-info">
+              <h3>Female Students</h3>
+              <p id="femaleStudents">0</p>
+            </div>
           </div>
         </section>
 
         <!-- Student Records -->
         <section class="student-section" id="students">
-          <h2>Recent Student Registrations</h2>
+          <h2>Student Records</h2>
 
+          <!-- Search and Filter -->
+          <div class="filter-container">
+            <input
+              type="text"
+              id="studentSearch"
+              placeholder="Search by student name or student number..."
+            />
+
+            <select id="departmentFilter">
+              <option value="">All Grades</option>
+            </select>
+          </div>
+
+          <!-- Export Actions -->
+          <div class="header-actions">
+            <a href="index.html" class="register-btn"> + Register Student </a>
+
+            <a href="admin-profile.html" class="profile-btn"> Admin Profile </a>
+
+            <button type="button" id="exportExcelBtn" class="export-excel-btn">
+              Export to Excel
+            </button>
+
+            <button type="button" id="exportPdfBtn" class="export-pdf-btn">
+              Export to PDF
+            </button>
+          </div>
+
+          <!-- Student Table -->
           <div class="table-container">
             <table>
               <thead>
                 <tr>
-                  <th>University ID</th>
-                  <th>Student Name</th>
-                  <th>Department</th>
-                  <th>Program</th>
-                  <th>Year</th>
+                  <th class="sortable" data-sort="student_number">
+                    Student Number ↕
+                  </th>
+
+                  <th class="sortable" data-sort="name">Student Name ↕</th>
+
+                  <th class="sortable" data-sort="grade_number">Grade ↕</th>
+
+                  <th class="sortable" data-sort="section_name">Section ↕</th>
+
                   <th>Phone</th>
                   <th>Email</th>
                   <th>Action</th>
@@ -94,7 +197,14 @@
             </table>
           </div>
         </section>
+
+        <footer class="admin-footer">
+          High School Management System © 2026
+        </footer>
       </main>
     </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
   </body>
 </html>

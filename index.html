@@ -70,7 +70,6 @@
               <option value="">Select Gender</option>
               <option value="Male">Male</option>
               <option value="Female">Female</option>
-              <option value="Other">Other</option>
             </select>
           </div>
 
@@ -80,63 +79,37 @@
           </div>
 
           <div class="form-group">
-            <label>Phone Number *</label>
-            <input type="tel" id="phone" required />
-          </div>
-
-          <div class="form-group">
-            <label>Email *</label>
-            <input type="email" id="email" required />
-          </div>
-
-          <div class="form-group">
-            <label>Department *</label>
-            <select id="department" required>
-              <option value="">Select Department</option>
-              <option value="Computer Science">Computer Science</option>
-              <option value="Information Technology">
-                Information Technology
-              </option>
-              <option value="Management">Management</option>
-              <option value="Accounting">Accounting</option>
-              <option value="Engineering">Engineering</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label>Program *</label>
-            <input type="text" id="program" required />
-          </div>
-
-          <div class="form-group">
-            <label>Year Level *</label>
-            <select id="year_level" required>
-              <option value="">Select Year</option>
-              <option value="1">Year 1</option>
-              <option value="2">Year 2</option>
-              <option value="3">Year 3</option>
-              <option value="4">Year 4</option>
-              <option value="5">Year 5</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label>Semester *</label>
-            <select id="semester" required>
-              <option value="">Select Semester</option>
-              <option value="Semester 1">Semester 1</option>
-              <option value="Semester 2">Semester 2</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label>Academic Year *</label>
+            <label>Phone Number</label>
             <input
-              type="text"
-              id="academic_year"
-              placeholder="Example: 2026/2027"
+              type="tel"
+              id="phone"
+              placeholder="09XXXXXXXX or +2519XXXXXXXX"
               required
             />
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email" />
+          </div>
+
+          <div class="form-group">
+            <label>Grade *</label>
+            <select id="grade_id" required>
+              <option value="">Select Grade</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Section</label>
+            <select id="section_id">
+              <option value="">Select Section</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Enrollment Date *</label>
+            <input type="date" id="enrollment_date" required />
           </div>
 
           <div class="form-group full-width">
@@ -151,18 +124,28 @@
       <p id="msg"></p>
 
       <h2>Registered Students</h2>
+      <div class="form-group">
+        <label for="gradeFilter">Filter Students by Grade</label>
+        <select id="gradeFilter">
+          <option value="">All Grades</option>
+          <option value="9">Grade 9</option>
+          <option value="10">Grade 10</option>
+          <option value="11">Grade 11</option>
+          <option value="12">Grade 12</option>
+        </select>
+      </div>
 
       <div class="table-container">
         <table>
           <thead>
             <tr>
-              <th>University ID</th>
+              <th>Student Number</th>
               <th>Student Name</th>
-              <th>Department</th>
-              <th>Program</th>
-              <th>Year</th>
+              <th>Grade</th>
+              <th>Section</th>
               <th>Phone</th>
               <th>Email</th>
+              <th>Status</th>
             </tr>
           </thead>
 
@@ -172,5 +155,7 @@
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
     <script src="/javascript/script.js" defer></script>
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
   </body>
 </html>

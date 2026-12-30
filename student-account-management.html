@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Student Account Management</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>Student Account Management</h1>
+      <p>Create login accounts for registered students.</p>
+    </header>
+
+    <main class="grade-management-container">
+      <section class="grade-section">
+        <h2>Create Student Account</h2>
+
+        <form id="studentAccountForm">
+          <div class="form-group">
+            <label for="student_id">Select Student</label>
+
+            <select id="student_id" required>
+              <option value="">Loading students...</option>
+            </select>
+          </div>
+
+          <button type="submit">Generate Student Account</button>
+        </form>
+
+        <hr />
+
+        <h3>Reset Student Password</h3>
+
+        <button
+          type="button"
+          id="resetStudentPasswordButton"
+          class="btn btn-warning"
+        >
+          Reset Student Password
+        </button>
+
+        <div id="resetMessage"></div>
+
+        <div id="resetCredentials" style="display: none">
+          <p><strong>New Temporary Password:</strong></p>
+          <p id="resetTemporaryPassword"></p>
+        </div>
+
+        <div id="accountMessage"></div>
+
+        <div id="generatedCredentials" style="display: none">
+          <h3>Student Login Credentials</h3>
+
+          <p>
+            <strong>Username:</strong>
+            <span id="generatedUsername"></span>
+          </p>
+
+          <p>
+            <strong>Temporary Password:</strong>
+            <span id="generatedPassword"></span>
+          </p>
+
+          <p>
+            <strong>Important:</strong>
+            The student must change this password after the first login.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="javascript/student-account-management.js"></script>
+  </body>
+</html>

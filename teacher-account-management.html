@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teacher Account Management</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Teacher Account Management</h1>
+      <p>Create login accounts for registered teachers.</p>
+    </header>
+
+    <main class="grade-management-container">
+      <section class="grade-section">
+        <h2>Create Teacher Account</h2>
+
+        <form id="teacherAccountForm">
+          <div class="form-group">
+            <label for="teacher_id">Select Teacher</label>
+
+            <select id="teacher_id" required>
+              <option value="">Loading teachers...</option>
+            </select>
+          </div>
+
+          <button type="submit">Generate Teacher Account</button>
+        </form>
+
+        <div id="accountMessage"></div>
+
+        <div id="generatedCredentials" style="display: none">
+          <h3>Teacher Login Credentials</h3>
+
+          <p>
+            <strong>Username:</strong>
+            <span id="generatedUsername"></span>
+          </p>
+
+          <p>
+            <strong>Temporary Password:</strong>
+            <span id="generatedPassword"></span>
+          </p>
+
+          <p>
+            <strong>Important:</strong>
+            The teacher must change this password after the first login.
+          </p>
+        </div>
+
+        <p id="accountMessage"></p>
+      </section>
+    </main>
+
+    <script src="javascript/teacher-account-management.js"></script>
+  </body>
+</html>

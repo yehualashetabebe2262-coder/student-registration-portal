@@ -290,3 +290,68 @@ body {
 #editCropControls button:hover {
   opacity: 0.85;
 }
+/* =====================================
+   TOAST NOTIFICATION SYSTEM
+===================================== */
+
+.toast-container {
+  position: fixed;
+  top: 25px;
+  right: 25px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.toast {
+  min-width: 280px;
+  max-width: 350px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideIn 0.3s ease;
+}
+
+.toast.success {
+  background-color: #16a34a;
+}
+
+.toast.error {
+  background-color: #dc2626;
+}
+
+.toast.warning {
+  background-color: #d97706;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 550px) {
+  .toast-container {
+    left: 15px;
+    right: 15px;
+    top: 15px;
+  }
+
+  .toast {
+    min-width: auto;
+    max-width: 100%;
+  }
+}

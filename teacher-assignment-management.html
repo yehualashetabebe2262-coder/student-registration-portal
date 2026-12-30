@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Teacher Assignment Management</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>Teacher Assignment Management</h1>
+      <p>Assign teachers to grades, sections, and subjects.</p>
+    </header>
+
+    <main class="grade-management-container">
+      <section class="grade-section">
+        <h2>Assign Teacher to a Class</h2>
+
+        <form id="teacherAssignmentForm">
+          <div class="form-group">
+            <label for="teacherSelect">Select Teacher</label>
+            <select id="teacherSelect" required>
+              <option value="">Select Teacher</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="academicYearSelect">Academic Year</label>
+            <select id="academicYearSelect" required>
+              <option value="">Select Academic Year</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="semesterSelect">Semester</label>
+            <select id="semesterSelect" required>
+              <option value="">Select Semester</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="gradeSelect">Grade</label>
+            <select id="gradeSelect" required>
+              <option value="">Select Grade</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="sectionSelect">Section</label>
+            <select id="sectionSelect" required>
+              <option value="">Select Section</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="subjectSelect">Subject</label>
+            <select id="subjectSelect" required>
+              <option value="">Select Subject</option>
+            </select>
+          </div>
+
+          <button type="submit">Assign Teacher</button>
+        </form>
+
+        <p id="assignmentMessage"></p>
+      </section>
+
+      <section class="grade-section">
+        <h2>Teacher Assignments</h2>
+
+        <div id="teacherAssignments">
+          <p>Loading teacher assignments...</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="javascript/teacher-assignment-management.js"></script>
+  </body>
+</html>

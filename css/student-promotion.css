@@ -1,0 +1,162 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #263445;
+}
+
+.page-header {
+  background: #17365d;
+  color: white;
+  padding: 25px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.page-header h1 {
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #d5e1f0;
+}
+
+.back-button {
+  background: white;
+  color: #17365d;
+  padding: 11px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.container {
+  width: 92%;
+  max-width: 1400px;
+  margin: 30px auto;
+}
+
+.filter-card,
+.promotion-card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.filter-card h2,
+.promotion-card h2 {
+  margin-bottom: 18px;
+  color: #17365d;
+}
+
+.form-group {
+  max-width: 350px;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd5e0;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+button {
+  background: #1769aa;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #10558d;
+}
+
+button:disabled {
+  background: #9ba8b5;
+  cursor: not-allowed;
+}
+
+.section-heading {
+  margin-bottom: 20px;
+}
+
+.section-heading p {
+  color: #687789;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 950px;
+}
+
+th,
+td {
+  padding: 13px;
+  text-align: left;
+  border-bottom: 1px solid #e4e9ef;
+}
+
+th {
+  background: #edf2f8;
+  color: #17365d;
+}
+
+tbody tr:hover {
+  background: #f7f9fc;
+}
+
+#promotionMessage {
+  margin: 15px 0;
+}
+
+.message-success {
+  color: #176b3a;
+  background: #e7f6ec;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.message-error {
+  color: #a52834;
+  background: #fdebed;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+@media (max-width: 700px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .container {
+    width: 95%;
+  }
+}
