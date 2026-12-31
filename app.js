@@ -717,15 +717,22 @@ const upload = multer({
     }
   },
 });
-// MySQL Connection
-// MySQL Connection
-const db = mysql.createConnection({
+const db = mysql.createPool({
   host: process.env.DB_HOST || "localhost",
   port: Number(process.env.DB_PORT) || 3307,
   user: process.env.DB_USER || "root",
   password: process.env.DB_PASSWORD || "",
   database: process.env.DB_NAME || "high_school",
+
   ssl: process.env.DB_HOST ? { minVersion: "TLSv1.2" } : undefined,
+
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
+
+  enableKeepAlive: true,
+  keepAliveInitialDelay: 0,
+  connectTimeout: 20000,
 });
 // =====================================
 // DATABASE QUERY HELPER
@@ -949,16 +956,15 @@ async function calculatePromotionResults(academicYearId, gradeNumber = null) {
   return results;
 }
 
-// Connect to MySQL
-db.connect((err) => {
+db.getConnection((err, connection) => {
   if (err) {
     console.error("MySQL connection failed:", err);
     return;
   }
 
   console.log("Connected to MySQL database!");
+  connection.release();
 });
-
 // Generate university ID
 function generateUniversityID() {
   const year = new Date().getFullYear();
@@ -1493,7 +1499,7 @@ app.get("/dashboard-stats", requireAdmin, (req, res) => {
   });
 });
 // Start Server
-const PORT = process.env.PORT || 3009;
+const PORT = process.env.PORT || 3008;
 
 // =====================================
 // UPDATE STUDENT WITH PHOTO UPLOAD
