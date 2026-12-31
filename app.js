@@ -1,10 +1,11 @@
+const crypto = require("crypto");
 const express = require("express");
 const mysql = require("mysql2");
 const path = require("path");
 const multer = require("multer");
 const fs = require("fs");
 const bcrypt = require("bcryptjs");
-const crypto = require("crypto");
+
 const session = require("express-session");
 const XLSX = require("xlsx");
 const PDFDocument = require("pdfkit");
@@ -738,9 +739,9 @@ const db = mysql.createPool({
 // DATABASE QUERY HELPER
 // =====================================
 
-function queryDatabase(sql, params = []) {
+function queryDatabase(sql, params = [], connection = db) {
   return new Promise((resolve, reject) => {
-    db.query(sql, params, (error, results) => {
+    connection.query(sql, params, (error, results) => {
       if (error) {
         reject(error);
       } else {
@@ -749,40 +750,60 @@ function queryDatabase(sql, params = []) {
     });
   });
 }
+
 // =====================================
 // DATABASE TRANSACTION HELPER
 // =====================================
 
 function runTransaction(callback) {
   return new Promise((resolve, reject) => {
-    db.beginTransaction((error) => {
+    db.getConnection((error, connection) => {
       if (error) {
         return reject(error);
       }
 
-      callback()
-        .then((result) => {
-          db.commit((commitError) => {
+      connection.beginTransaction(async (beginError) => {
+        if (beginError) {
+          connection.release();
+          return reject(beginError);
+        }
+
+        try {
+          const result = await callback(connection);
+
+          connection.commit((commitError) => {
             if (commitError) {
-              return db.rollback(() => reject(commitError));
+              return connection.rollback(() => {
+                connection.release();
+                reject(commitError);
+              });
             }
 
+            connection.release();
             resolve(result);
           });
-        })
-        .catch((error) => {
-          db.rollback(() => reject(error));
-        });
+        } catch (error) {
+          connection.rollback(() => {
+            connection.release();
+            reject(error);
+          });
+        }
+      });
     });
   });
 }
-
 // =====================================
 // ANNUAL PROMOTION RESULTS CALCULATOR
 // =====================================
 
-async function calculatePromotionResults(academicYearId, gradeNumber = null) {
-  const semesters = await queryDatabase(
+async function calculatePromotionResults(
+  academicYearId,
+  gradeNumber = null,
+  connection = db,
+) {
+  const query = (sql, params = []) =>
+  queryDatabase(sql, params, connection);
+  const semesters = await query(
     `SELECT id, semester_name
      FROM semesters
      WHERE academic_year_id = ?`,
@@ -2138,6 +2159,7 @@ app.post("/teachers", requireAdmin, (req, res) => {
     phone,
     address,
     hire_date,
+    employment_status,
   } = req.body;
   // Validate required Ethiopian teacher phone number
   const submittedPhone =
@@ -2174,6 +2196,13 @@ app.post("/teachers", requireAdmin, (req, res) => {
         "Employee number, first name, last name, and gender are required.",
     });
   }
+  const allowedStatuses = ["Active", "Inactive", "Resigned"];
+
+  if (!allowedStatuses.includes(employment_status)) {
+    return res.status(400).json({
+      message: "Invalid employment status.",
+    });
+  }
 
   const sql = `
         INSERT INTO teachers (
@@ -2186,9 +2215,10 @@ app.post("/teachers", requireAdmin, (req, res) => {
             email,
             phone,
             address,
-            hire_date
+         hire_date,
+employment_status
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `;
 
   db.query(
@@ -2204,6 +2234,7 @@ app.post("/teachers", requireAdmin, (req, res) => {
       normalizedPhone,
       address || null,
       hire_date || null,
+      employment_status,
     ],
     (err, result) => {
       if (err) {
@@ -2319,6 +2350,49 @@ app.put("/teachers/:id", requireAdmin, (req, res) => {
       });
     },
   );
+});
+// POST: Admin resets teacher password
+app.post("/teachers/:id/reset-password", requireAdmin, async (req, res) => {
+  const teacherId = req.params.id;
+
+  try {
+    const temporaryPassword = crypto.randomBytes(12).toString("hex") + "T!";
+
+    const hashedPassword = await bcrypt.hash(temporaryPassword, 10);
+
+    const sql = `
+      UPDATE teacher_accounts
+      SET password = ?,
+          must_change_password = 1
+      WHERE teacher_id = ?
+    `;
+
+    db.query(sql, [hashedPassword, teacherId], (err, result) => {
+      if (err) {
+        console.error("Teacher password reset error:", err);
+        return res.status(500).json({
+          message: "Unable to reset teacher password.",
+        });
+      }
+
+      if (result.affectedRows === 0) {
+        return res.status(404).json({
+          message: "No teacher account found.",
+        });
+      }
+
+      res.json({
+        message: "Teacher password reset successfully!",
+        temporary_password: temporaryPassword,
+      });
+    });
+  } catch (error) {
+    console.error("Password reset error:", error);
+
+    res.status(500).json({
+      message: "Unable to reset password.",
+    });
+  }
 });
 // DELETE: Remove a teacher
 app.delete("/teachers/:id", requireAdmin, (req, res) => {
@@ -4524,9 +4598,15 @@ app.post("/admin/promotion/process", requireAdmin, async (req, res) => {
     }
 
     // Process all decisions inside one transaction
-    const summary = await runTransaction(async () => {
+    const summary = await runTransaction(async (connection) => {
+      const query = (sql, params = []) =>
+        queryDatabase(sql, params, connection);
       // Recalculate results inside the transaction
-      const results = await calculatePromotionResults(sourceId, selectedGrade);
+      const results = await calculatePromotionResults(
+        sourceId,
+        selectedGrade,
+        connection,
+      );
 
       if (results.length === 0) {
         throw new Error("No enrolled students found.");
@@ -4556,7 +4636,7 @@ app.post("/admin/promotion/process", requireAdmin, async (req, res) => {
 
         // Complete Grade 12 students
         if (newStatus === "Completed") {
-          const historyUpdate = await queryDatabase(
+          const historyUpdate = await query(
             `UPDATE student_academic_history
              SET enrollment_status = 'Completed'
              WHERE id = ?
@@ -4568,7 +4648,7 @@ app.post("/admin/promotion/process", requireAdmin, async (req, res) => {
             throw new Error(`Could not complete ${student.student_number}.`);
           }
 
-          const studentUpdate = await queryDatabase(
+          const studentUpdate = await query(
             `UPDATE students
              SET student_status = 'Graduated'
              WHERE id = ?
@@ -4586,7 +4666,7 @@ app.post("/admin/promotion/process", requireAdmin, async (req, res) => {
         }
 
         // Find the target grade
-        const targetGrades = await queryDatabase(
+        const targetGrades = await query(
           `SELECT id
            FROM grades
            WHERE grade_number = ?`,
@@ -4600,7 +4680,7 @@ app.post("/admin/promotion/process", requireAdmin, async (req, res) => {
         const targetGradeId = targetGrades[0].id;
 
         // Preserve the same section letter
-        const targetSections = await queryDatabase(
+        const targetSections = await query(
           `SELECT id
            FROM sections
            WHERE grade_id = ?
@@ -4617,7 +4697,7 @@ app.post("/admin/promotion/process", requireAdmin, async (req, res) => {
         const targetSectionId = targetSections[0].id;
 
         // Prevent duplicate academic history
-        const existingHistory = await queryDatabase(
+        const existingHistory = await query(
           `SELECT id
            FROM student_academic_history
            WHERE student_id = ?
@@ -4633,7 +4713,7 @@ app.post("/admin/promotion/process", requireAdmin, async (req, res) => {
         }
 
         // Update previous academic history
-        const historyUpdate = await queryDatabase(
+        const historyUpdate = await query(
           `UPDATE student_academic_history
            SET enrollment_status = ?
            WHERE id = ?
@@ -4648,7 +4728,7 @@ app.post("/admin/promotion/process", requireAdmin, async (req, res) => {
         }
 
         // Update current student grade and section
-        const studentUpdate = await queryDatabase(
+        const studentUpdate = await query(
           `UPDATE students
            SET grade_id = ?,
                section_id = ?
@@ -4672,7 +4752,7 @@ app.post("/admin/promotion/process", requireAdmin, async (req, res) => {
         }
 
         // Create new academic history
-        await queryDatabase(
+        await query(
           `INSERT INTO student_academic_history (
              student_id,
              academic_year_id,

@@ -209,7 +209,7 @@ processPromotionButton.addEventListener("click", async () => {
       },
       body: JSON.stringify({
         sourceYearId,
-        nextYearId: 2,
+        nextYearId: 30001,
         gradeNumber,
       }),
     });
